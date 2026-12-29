@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>七八製作所 サービス詳細</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1F2A44;background:#fff}
+a{color:#1F2A44}a:hover{color:#B4501A}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9ECEF;border:1px dashed #8A94A3;display:flex;align-items:center;justify-content:center;color:#4B5563;font-size:13px;text-align:center;padding:12px;box-sizing:border-box;line-height:1.6}
+.lbl{display:inline-block;font-size:11px;letter-spacing:.1em;color:#4B5563;border:1px solid #B8C0CA;padding:2px 8px;border-radius:2px;background:#fff}
+.en{font-size:13px;letter-spacing:.2em;color:#B4501A;font-weight:700;margin:12px 0 0}
+.h2{font-size:30px;font-weight:700;margin:8px 0 0;line-height:1.4}
+.lead{font-size:15px;line-height:1.9;color:#374151;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;box-sizing:border-box}
+.btn-o{background:#B4501A;color:#fff}.btn-o:hover{color:#fff;background:#93410F}
+.btn-l{border:2px solid #1F2A44;color:#1F2A44}
+.card{border:1px solid #D5DAE0;border-radius:8px;padding:20px;background:#fff;box-sizing:border-box}
+.chip{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;background:#F1F3F5;color:#374151;margin:0 6px 6px 0}
+.svc{padding:88px 0;border-top:1px solid #E5E7EB}
+.k{font-size:12px;font-weight:700;color:#4B5563;letter-spacing:.1em;margin:0 0 8px}
+.li{margin:0;padding:0 0 0 18px;font-size:14px;line-height:2}
+</style>
+</helmet>
+<div style="width:100%;min-width:0">
+
+<header style="border-bottom:1px solid #E5E7EB">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none"><div class="ph" style="width:44px;height:44px;padding:0;font-size:11px">ロゴ</div><span style="font-size:20px;font-weight:700">七八製作所</span></a>
+<nav aria-label="グローバルナビ" style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:14px">
+<a href="Service.dc.html" style="text-decoration:none;font-weight:700">サービス</a><a href="Works.dc.html" style="text-decoration:none">実績</a><a href="Main.dc.html" style="text-decoration:none">トップ</a>
+<a href="Contact.dc.html" class="btn btn-o" style="min-height:44px;padding:0 22px">無料相談</a>
+</nav>
+</div>
+</header>
+
+<section style="background:#F8F9FA;padding:72px 0 56px">
+<div class="wrap">
+<div style="font-size:12px;color:#4B5563">トップ ＞ サービス</div>
+<p class="en">SERVICE</p>
+<h1 style="font-size:40px;margin:8px 0 0">事業内容</h1>
+<p class="lead">IT・クリエイティブ・採用の課題を、わかりやすく、シンプルに。どこから相談しても、必要な領域だけを組み合わせてご提案します。</p>
+<nav aria-label="ページ内リンク" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:32px">
+<a href="Svc-Web.dc.html" class="card" style="text-decoration:none;font-weight:700;min-height:44px">01 Web制作 →</a>
+<a href="Svc-System.dc.html" class="card" style="text-decoration:none;font-weight:700;min-height:44px">02 システム開発 →</a>
+<a href="Svc-DX.dc.html" class="card" style="text-decoration:none;font-weight:700;min-height:44px">03 DX化診断 →</a>
+<a href="Svc-Creative.dc.html" class="card" style="text-decoration:none;font-weight:700;min-height:44px">04 撮影・映像制作 →</a>
+<a href="Svc-Recruit.dc.html" class="card" style="text-decoration:none;font-weight:700;min-height:44px">05 採用支援 →</a>
+</nav>
+</div>
+</section>
+
+<sc-for list="{{svcs}}" as="s" hint-placeholder-count="5">
+<section class="svc" id="{{s.id}}">
+<div class="wrap">
+<span class="lbl">{{s.no}} {{s.en}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:40px;margin-top:20px">
+<div style="flex:999 1 480px;min-width:0">
+<p class="en" style="margin:0">{{s.en}}</p>
+<h2 class="h2">{{s.name}}</h2>
+<p class="lead">{{s.lead}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px">
+<div class="card"><p class="k">対応内容</p><div><sc-for list="{{s.items}}" as="it" hint-placeholder-count="5"><span class="chip">{{it}}</span></sc-for></div></div>
+<div class="card"><p class="k">こんな課題に</p><p style="margin:0;font-size:14px;line-height:1.9">{{s.pain}}</p></div>
+</div>
+<div class="card" style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#F8F9FA">
+<div><p class="k" style="margin:0">料金の目安</p><div style="font-size:22px;font-weight:700;margin-top:4px">{{s.price}}</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><a href="{{s.page}}" class="btn btn-l">詳しく見る</a><a href="Contact.dc.html" class="btn btn-o">この内容で相談する</a></div>
+</div>
+</div>
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:12px">
+<div class="ph" style="aspect-ratio:4/3">{{s.visual}}</div>
+<p class="k" style="margin:8px 0 0">関連する実績</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<a href="Works.dc.html#detail" class="ph" style="aspect-ratio:16/10;text-decoration:none">実績サムネ</a>
+<a href="Works.dc.html#detail" class="ph" style="aspect-ratio:16/10;text-decoration:none">実績サムネ</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</sc-for>
+
+<section style="padding:88px 0;border-top:1px solid #E5E7EB;background:#F8F9FA">
+<div class="wrap">
+<span class="lbl">DX診断フロー（03の詳細）</span>
+<h2 class="h2">DX化診断の進め方</h2>
+<ol style="list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<li class="card"><p class="en" style="margin:0">1</p><div style="font-weight:700">業務ヒアリング</div><p style="font-size:13px;color:#4B5563;line-height:1.7">請求・勤怠・顧客管理など現状の流れを確認</p></li>
+<li class="card"><p class="en" style="margin:0">2</p><div style="font-weight:700">ムダの見える化</div><p style="font-size:13px;color:#4B5563;line-height:1.7">手作業・二重入力・属人化ポイントを洗い出し</p></li>
+<li class="card"><p class="en" style="margin:0">3</p><div style="font-weight:700">改善レポート</div><p style="font-size:13px;color:#4B5563;line-height:1.7">既存ツール活用／開発の選択肢と概算費用</p></li>
+<li class="card"><p class="en" style="margin:0">4</p><div style="font-weight:700">導入・定着支援</div><p style="font-size:13px;color:#4B5563;line-height:1.7">開発・設定・社内レクチャーまで伴走</p></li>
+</ol>
+</div>
+</section>
+
+<section style="background:#1F2A44;color:#fff;padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<h2 style="font-size:28px;margin:0;line-height:1.4">どの事業に相談すればいいか分からなくても大丈夫です。</h2>
+<a href="Contact.dc.html" class="btn" style="background:#F6B48A;color:#1F2A44">まずは無料で相談する</a>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+svcs: [
+{ page: 'Svc-Web.dc.html', id: 'web', no: '01', en: 'WEB', name: 'Web制作', lead: '“らしさ”が伝わる撮影素材と言葉で、問い合わせ・応募につながるサイトを設計します。[説明文]', items: ['Webサイト制作', 'LPサイト制作', 'EC・ポータルサイト構築', 'マッチングサイト構築', 'アプリ開発'], pain: '[例] 古いサイトのまま更新できない／問い合わせが来ない／会社の雰囲気が伝わらない', price: 'サイト 100万円〜／LP [◯◯]万円〜', visual: 'サイト制作イメージ' },
+{ page: 'Svc-System.dc.html', id: 'system', no: '02', en: 'SYSTEM', name: 'システム開発', lead: '業務に合わせた仕組みを、使う人の目線で開発・保守します。[説明文]', items: ['基幹システム刷新', 'EC・Webサービス開発', '保守運用・EOL対応', 'ECサイト・EC構築', '組込み・制御系への対応'], pain: '[例] Excel管理が限界／古いシステムのサポート終了が迫っている', price: '[◯◯]万円〜（要件により個別見積）', visual: '開発イメージ' },
+{ page: 'Svc-DX.dc.html', id: 'dx', no: '03', en: 'DX', name: 'DX化診断', lead: 'どこから手をつけるべきかを診断し、身の丈に合ったデジタル化をご提案します。[説明文]', items: ['請求書発行システム', 'SNS運用', '勤怠入力業務', '顧客管理システム', 'タスク管理システム', '営業システム', '商品管理システム'], pain: '[例] 紙とExcelが混在／担当者しか分からない業務がある', price: '[無料／◯万円]', visual: '診断レポートイメージ' },
+{ page: 'Svc-Creative.dc.html', id: 'creative', no: '04', en: 'CREATIVE', name: '撮影・映像制作', lead: '自社機材と現場取材で、人と仕事の魅力をまっすぐ映します。[説明文]', items: ['写真撮影', '動画撮影', 'CM撮影', 'ショートドラマ制作', '採用インタビュー'], pain: '[例] 求人票では伝わらない／周年・会社紹介の映像を作りたい', price: '写真 [◯]万円〜／動画 [◯◯]万円〜', visual: '撮影現場写真' },
+{ page: 'Svc-Recruit.dc.html', id: 'recruit', no: '05', en: 'RECRUIT', name: '人材採用・採用支援', lead: '伝える（クリエイティブ）から、出会う（紹介・派遣）まで。現場職の採用に強いBLUE HEROと連携します。[説明文]', items: ['人材紹介', '人材派遣', '採用サイト・採用動画', 'BLUE HERO（現場職特化）'], pain: '[例] 応募が来ない／来ても定着しない', price: '成功報酬 [◯]%〜 ほか', visual: '採用支援イメージ' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

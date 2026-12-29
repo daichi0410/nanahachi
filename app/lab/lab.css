@@ -1,0 +1,571 @@
+/* デザイン実験用。本番前に app/lab ごと削除する。 */
+.lab {
+  --navy: #174264;
+  --red: #b52310;
+  --cream: #f7ecd2;
+  --paper: #fbf3dc;
+  --ink: #22201c;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-noto-jp), sans-serif;
+  overflow-x: clip;
+}
+.lab img { display: block; max-width: 100%; }
+.lab a { color: inherit; text-decoration: none; }
+.lab section { position: relative; }
+
+/* 参考元ラベル（実験中のみ） */
+.lab-ref {
+  position: absolute; top: 12px; left: 12px; z-index: 30;
+  font: 700 11px/1 var(--font-noto-jp); letter-spacing: .05em;
+  background: #000; color: #fff; padding: 6px 10px; border-radius: 99px; opacity: .75;
+}
+
+/* 共通：巨大英字（頭文字朱） */
+/* 既存TOPのタイトル画像と同じ調子：頭文字は朱のベタ、残りは紺の輪郭＋ごく薄い塗り。紺地では白の輪郭 */
+.lab-big {
+  font: 400 clamp(72px, 11vw, 176px)/1 var(--font-anton), var(--font-noto), sans-serif;
+  letter-spacing: .015em; margin: 0; text-transform: uppercase;
+  filter: url(#lab-kasure); /* 筆のかすれ（app/lab/layout.tsx の SVG フィルター） */
+  color: rgba(23, 66, 100, .1); -webkit-text-stroke: 2px var(--navy);
+}
+.lab-big em { font-style: normal; color: var(--red); -webkit-text-stroke: 0; }
+.lab-big--m { font-size: clamp(56px, 6.4vw, 100px); }
+
+/* ---------- 1. FV ---------- */
+.lab-fv {
+  height: max(100svh, 760px); padding-top: 70px;
+  display: grid; place-items: center; overflow: hidden;
+}
+.lab-fv-logo {
+  position: absolute; width: min(88vw, 1500px); top: 52%; left: 50%;
+  transform: translate(-50%, -50%); opacity: .92;
+  animation: labRise 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+.lab-fv-band {
+  position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%);
+  width: 104vw; margin: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 4vw; height: clamp(70px, 9vw, 130px);
+  border: 4px solid var(--red); border-radius: 999px;
+  font: 900 clamp(40px, 5.4vw, 92px)/1 var(--font-noto), sans-serif;
+  color: transparent; -webkit-text-stroke: 2px var(--red); letter-spacing: .04em;
+}
+.lab-fv-photo {
+  position: relative; z-index: 3; width: clamp(240px, 24vw, 380px); aspect-ratio: 3 / 4;
+  border: 6px solid var(--red); border-radius: 999px 999px 28px 28px; overflow: hidden;
+  background: var(--paper); margin-top: 20px;
+  animation: labLand .9s .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+.lab-fv-photo img { width: 100%; height: 100%; object-fit: cover; }
+.lab-fv-people {
+  position: absolute; z-index: 4; right: 4vw; bottom: -2%; width: clamp(280px, 30vw, 480px);
+  animation: labPop .8s .7s cubic-bezier(.34,1.56,.64,1) both;
+}
+.lab-fv-catch {
+  position: absolute; z-index: 4; left: 6vw; bottom: 10%; margin: 0;
+  font: 900 clamp(26px, 3vw, 46px)/1.35 var(--font-noto-jp); color: var(--navy);
+}
+.lab-vert {
+  position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); margin: 0;
+  writing-mode: vertical-rl; font: 700 13px/1 var(--font-noto-jp); letter-spacing: .4em; color: var(--red);
+}
+.lab-vert--l { left: 2vw; }
+.lab-vert--r { right: 2vw; color: var(--navy); }
+.lab-hanko {
+  position: absolute; z-index: 5; left: 50%; bottom: 6%; transform: translateX(calc(-50% + 14vw)) rotate(-8deg);
+  width: 112px; height: 112px; border-radius: 50%; background: var(--red); color: #fff !important;
+  display: grid; place-content: center; text-align: center; font: 900 17px/1.3 var(--font-noto-jp);
+  box-shadow: 0 0 0 4px var(--cream), 0 0 0 6px var(--red);
+  transition: transform .3s;
+}
+.lab-hanko:hover { transform: translateX(calc(-50% + 14vw)) rotate(4deg) scale(1.06); }
+
+/* ---------- 2. ABOUT ---------- */
+.lab-about {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 6vw; align-items: center;
+  padding: 140px 8vw;
+}
+.lab-polas { position: relative; height: 560px; }
+.lab-polas img {
+  position: absolute; width: 62%; background: #fff; padding: 12px 12px 44px;
+  box-shadow: 0 14px 30px rgba(40,30,10,.18);
+}
+.lab-polas img:nth-child(1) { left: 0; top: 0; transform: rotate(-7deg); }
+.lab-polas img:nth-child(2) { right: 0; top: 70px; transform: rotate(5deg); }
+.lab-polas img:nth-child(3) { left: 16%; bottom: 0; transform: rotate(-2deg); }
+.lab-polas-badge {
+  position: absolute; right: 6%; bottom: 40px; width: 96px; height: 96px; border-radius: 50%;
+  background: var(--red); color: #fff; display: grid; place-content: center; text-align: center;
+  font: 900 15px/1.3 var(--font-noto-jp); transform: rotate(10deg);
+}
+.lab-about-lead { font: 900 clamp(22px, 2.2vw, 32px)/1.6 var(--font-noto-jp); color: var(--navy); margin: 28px 0 20px; }
+.lab-about-catch { font: 900 clamp(30px, 3.3vw, 50px)/1.4 var(--font-noto-jp); color: var(--ink); margin: 24px 0 0; }
+.lab-about-catch + .lab-about-lead { margin-top: 16px; font-size: clamp(18px, 1.6vw, 24px); }
+.lab-about-body { line-height: 2; margin: 0 0 1.2em; }
+
+/* ---------- 3. SERVICE ---------- */
+.lab-service { padding: 120px 6vw 140px; background: var(--paper); border-radius: 48px 48px 0 0; }
+.lab-head { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 56px; }
+.lab-head > p { font: 700 16px/1 var(--font-noto-jp); margin: 0 0 14px; }
+.lab-more {
+  margin: 0 0 10px auto; display: inline-flex; align-items: center; gap: 12px; font: 700 15px/1 var(--font-noto-jp);
+}
+.lab-more i {
+  font-style: normal; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff;
+  display: grid; place-items: center; transition: background .2s;
+}
+.lab-more:hover i { background: var(--red); }
+
+.lab-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.lab-card {
+  position: relative; display: flex; gap: 28px; align-items: center;
+  background: #fff; border: 3px solid var(--ink); border-radius: 28px; padding: 36px 40px;
+  transition: transform .25s, box-shadow .25s;
+}
+.lab-card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--red); }
+.lab .lab-card--wide { grid-column: 1 / -1; padding: 48px 56px; background: var(--navy); color: #fff; border-color: var(--navy); }
+.lab-card--wide .lab-card-karuta { width: 200px; }
+.lab-card--wide h3 { font-size: clamp(36px, 3.6vw, 56px); }
+.lab-card-no {
+  position: absolute; top: -22px; left: 28px; font: 900 40px/1 var(--font-noto); color: var(--red);
+  background: inherit; padding: 0 10px;
+}
+.lab-card--wide .lab-card-no { background: var(--paper); border-radius: 8px; }
+.lab-card:not(.lab-card--wide) .lab-card-no { background: var(--paper); }
+.lab-card-karuta { width: 130px; flex: none; transform: rotate(-4deg); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.lab-card:hover .lab-card-karuta { transform: rotate(3deg) scale(1.05); }
+.lab-card-en { font: 700 12px/1 var(--font-noto); letter-spacing: .15em; color: var(--red); margin: 0 0 10px; }
+.lab-card h3 { font: 900 clamp(26px, 2.4vw, 36px)/1.2 var(--font-noto-jp); margin: 0 0 12px; }
+.lab-card-lead { margin: 0; font-size: 14px; line-height: 1.8; opacity: .85; }
+.lab-card-sticker {
+  position: absolute; right: -14px; top: -18px; width: 76px; height: 76px; border-radius: 50%;
+  background: var(--red); color: #fff; display: grid; place-content: center; text-align: center;
+  font: 900 13px/1.3 var(--font-noto-jp); transform: rotate(12deg);
+}
+
+/* ---------- 4. WORKS（縦スクロール→横移動） ---------- */
+/* 高さ＝横に流す距離。sticky の中身を scroll-driven animation で左へ送る。非対応ブラウザは横スクロール可能な帯になる */
+.lab-works { height: 360vh; background: var(--navy) url(/images/works-bg.png) center / cover; color: #fff; view-timeline: --works block; }
+.lab-works-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
+.lab-track {
+  display: flex; align-items: center; gap: 6vw; width: max-content; padding: 70px 8vw 0 6vw;
+  animation: labSlide linear both; animation-timeline: --works; animation-range: contain 0% contain 100%;
+}
+@keyframes labSlide { to { transform: translateX(calc(-100% + 100vw)); } }
+@supports not (animation-timeline: view()) {
+  .lab-works { height: auto; }
+  .lab-works-sticky { position: static; overflow-x: auto; }
+}
+.lab-works-head { flex-direction: column; align-items: flex-start; margin: 0; }
+.lab-works-head .lab-more { margin: 24px 0 0; }
+.lab-head--light .lab-big, .lab-big--light { color: rgba(255, 255, 255, .14); -webkit-text-stroke-color: #fff; }
+.lab-head--light .lab-more i { background: #fff; color: var(--navy); }
+.lab-panel { flex: none; width: 30vw; }
+.lab-panel:nth-of-type(odd) { width: 38vw; transform: translateY(-8vh); }
+.lab-panel:nth-of-type(3n) { width: 26vw; transform: translateY(10vh); }
+.lab-panel-img {
+  border-radius: 999px 999px 16px 16px; overflow: hidden; border: 4px solid var(--c);
+  aspect-ratio: 4 / 3; background: #fff;
+}
+.lab-panel:nth-of-type(odd) .lab-panel-img { border-radius: 20px; aspect-ratio: 16 / 10; }
+.lab-panel-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.lab-panel:hover .lab-panel-img img { transform: scale(1.05); }
+.lab-panel-meta { display: flex; gap: 12px; align-items: center; margin: 18px 0 6px; font: 700 12px/1 var(--font-noto-jp); opacity: .8; }
+.lab-panel-meta span { font: 900 22px/1 var(--font-noto); color: var(--c); }
+.lab-panel h3 { margin: 0; font: 900 22px/1.4 var(--font-noto-jp); }
+
+/* ヘッダー：lab では sub.css を読まないため、ここで地色を付ける */
+.lab .site-header--solid { background: rgba(247, 236, 210, .96); }
+
+/* ---------- 5. CTA ---------- */
+.lab-cta {
+  padding: 140px 6vw 160px; text-align: center; overflow: hidden;
+  display: grid; justify-items: center; gap: 24px;
+}
+.lab-cta .lab-big { font-size: clamp(80px, 14vw, 220px); }
+.lab-bubble {
+  position: relative; margin: 0; background: #fff; border: 3px solid var(--ink); border-radius: 999px;
+  padding: 14px 28px; font: 900 18px/1 var(--font-noto-jp);
+}
+.lab-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -14px; width: 20px; height: 20px; background: #fff;
+  border: solid var(--ink); border-width: 0 3px 3px 0; transform: translateX(-50%) rotate(45deg);
+}
+.lab-cta-btn {
+  display: inline-flex; align-items: center; gap: 16px; background: var(--red); color: #fff !important;
+  padding: 26px 56px; border-radius: 999px; font: 900 22px/1 var(--font-noto-jp);
+  box-shadow: 0 8px 0 #7a1608; transition: transform .15s, box-shadow .15s;
+}
+.lab-cta-btn:hover { transform: translateY(4px); box-shadow: 0 4px 0 #7a1608; }
+.lab-cta-btn i { font-style: normal; }
+.lab-cta-person { position: absolute; left: 6vw; bottom: 40px; width: clamp(160px, 16vw, 260px); }
+.lab-cta-person--r { left: auto; right: 6vw; }
+
+@keyframes labRise { from { opacity: 0; transform: translate(-50%, -42%); } }
+@keyframes labLand { from { opacity: 0; transform: translateY(-60px) rotate(-8deg) scale(1.1); } }
+@keyframes labPop { from { opacity: 0; transform: translateY(80px) scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .lab * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .lab-works { height: auto; } .lab-works-sticky { position: static; overflow-x: auto; } }
+
+/* ========== LAB 02 ========== */
+/* FV v2：奥から ロゴ → 流れる朱の帯 → かるた → 人物 → コピー */
+.lab-fv2 { height: max(100svh, 780px); overflow: hidden; }
+.lab-fv2-logo {
+  position: absolute; width: 94vw; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  animation: labStamp .7s cubic-bezier(.2,.9,.3,1.3) both;
+}
+.lab-fv2-band {
+  position: absolute; z-index: 2; left: -10vw; width: 120vw; top: 60%;
+  background: var(--red); transform: rotate(-4deg); overflow: hidden;
+  box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--red);
+  animation: labBandIn .6s .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.lab-fv2-band p {
+  margin: 0; display: flex; width: max-content; padding: 14px 0;
+  font: 900 clamp(32px, 4vw, 64px)/1 var(--font-noto), sans-serif; color: var(--cream); letter-spacing: .06em;
+  animation: labMarquee 18s linear infinite;
+}
+.lab-fv2-band span { padding-right: .6em; white-space: nowrap; }
+.lab-fv2-karuta {
+  position: absolute; z-index: 3; width: clamp(96px, 9vw, 150px); aspect-ratio: 3 / 4; object-fit: contain;
+  background: #fffaf0; padding: 10px; border: 3px solid var(--navy); border-radius: 10px;
+  box-shadow: 6px 8px 0 rgba(23, 66, 100, .25);
+  rotate: var(--r); animation: labKarutaFall .9s cubic-bezier(.34,1.56,.64,1) both; animation-delay: var(--d);
+}
+.lab-fv2-karuta--1 { --r: -12deg; --d: .9s;  left: 7vw;  top: 18%; }
+.lab-fv2-karuta--2 { --r: 9deg;   --d: 1.05s; left: 17vw; top: 66%; }
+.lab-fv2-karuta--3 { --r: 14deg;  --d: 1.2s; right: 15vw; top: 11%; }
+.lab-fv2-karuta--4 { --r: -8deg;  --d: 1.35s; right: 17vw; top: 68%; }
+.lab-fv2-karuta--5 { --r: 5deg;   --d: 1.5s; left: 26vw; top: 12%; }
+.lab-fv2-people {
+  position: absolute; z-index: 4; left: 50%; bottom: 0; height: 84%; width: auto; max-width: none;
+  translate: -50% 0; animation: labPop .9s .35s cubic-bezier(.34,1.56,.64,1) both;
+}
+.lab-fv2-catch {
+  position: absolute; z-index: 5; right: 4vw; top: 120px; margin: 0;
+  writing-mode: vertical-rl; display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  font: 900 clamp(24px, 2.4vw, 38px)/1.2 var(--font-noto-jp); color: var(--navy); letter-spacing: .08em;
+}
+.lab-fv2-catch span { white-space: nowrap; background: var(--cream); padding: 14px 8px; border: 3px solid var(--navy); }
+.lab-fv2-catch span:last-child { background: var(--navy); color: var(--cream); margin-top: 2em; }
+.lab .lab-fv2-hanko { left: 6vw; bottom: 6%; transform: rotate(-8deg); }
+.lab .lab-fv2-hanko:hover { transform: rotate(4deg) scale(1.06); }
+
+@keyframes labStamp { from { opacity: 0; transform: translate(-50%, -50%) scale(1.25); } }
+@keyframes labBandIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes labMarquee { to { transform: translateX(-50%); } }
+@keyframes labKarutaFall { from { opacity: 0; translate: 0 -110vh; rotate: calc(var(--r) * -3); } }
+
+/* ABOUT：スクロールに合わせて写真が1枚ずつ机に投げ置かれる */
+/* セクション全体の位置を基準にする。セクションが画面の中央に来る（cover 50%）手前で、全部が置き終わる */
+@supports (animation-timeline: view()) {
+  .lab-about { view-timeline: --about block; }
+  .lab-polas--drop img, .lab-polas--drop .lab-polas-badge {
+    animation: labToss linear both; animation-timeline: --about;
+  }
+  .lab-polas--drop img:nth-child(1) { animation-range: cover 10% cover 28%; }
+  .lab-polas--drop img:nth-child(2) { animation-range: cover 18% cover 36%; }
+  .lab-polas--drop img:nth-child(3) { animation-range: cover 26% cover 44%; }
+  .lab-polas--drop .lab-polas-badge { animation-name: labBadge; animation-range: cover 42% cover 48%; }
+}
+@keyframes labToss { from { opacity: 0; translate: -30vw -10vh; rotate: -25deg; scale: 1.15; } }
+@keyframes labBadge { from { opacity: 0; scale: 2.2; } }
+
+/* ---------- PROCESS ---------- */
+.lab-process { padding: 130px 6vw 150px; background: var(--paper); }
+.lab-process-lead { margin: -24px 0 72px; }
+.lab-process-lead h3 { font: 900 clamp(26px, 2.6vw, 40px)/1.4 var(--font-noto-jp); color: var(--navy); margin: 0 0 12px; }
+.lab-process-lead p { margin: 0; line-height: 1.9; }
+.lab-steps {
+  list-style: none; margin: 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
+}
+.lab-steps::before { /* 工程をつなぐ朱の点線 */
+  content: ""; position: absolute; left: 6%; right: 6%; top: 256px; border-top: 4px dashed var(--red);
+}
+.lab-steps li {
+  position: relative; display: grid; justify-items: center; text-align: center;
+  padding-top: 0;
+}
+.lab-steps img { height: 240px; width: auto; object-fit: contain; margin-bottom: 0; }
+.lab-steps li:nth-child(even) img { margin-top: 0; }
+.lab-steps-no {
+  position: relative; z-index: 1; width: 68px; height: 68px; border-radius: 50%; margin-top: -18px;
+  display: grid; place-items: center; background: var(--red); color: #fff;
+  font: 900 26px/1 var(--font-noto); box-shadow: 0 0 0 6px var(--paper);
+}
+.lab-steps p {
+  margin: 18px 0 0; width: 100%; padding: 18px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 18px;
+  font: 900 clamp(15px, 1.3vw, 19px)/1.4 var(--font-noto-jp);
+}
+
+/* ---------- MESSAGE ---------- */
+.lab-message {
+  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 6vw; align-items: center; padding: 150px 8vw;
+}
+.lab-message-photo { position: relative; }
+.lab-message-photo::before { /* 紺のアーチ（45Rの切り抜き窓を引用） */
+  content: ""; position: absolute; inset: 14% 4% 0; background: var(--navy);
+  border-radius: 999px 999px 24px 24px; outline: 4px solid var(--red); outline-offset: 10px;
+}
+.lab-message-photo img { position: relative; width: 82%; margin: 0 auto; }
+.lab-message-name {
+  position: absolute; left: -10px; bottom: 32px; margin: 0; background: var(--cream); border: 3px solid var(--ink);
+  padding: 12px 22px; font: 900 26px/1.2 var(--font-noto-jp); transform: rotate(-3deg);
+}
+.lab-message-name small { display: block; font: 700 11px/1.4 var(--font-noto); letter-spacing: .1em; color: var(--red); }
+.lab-message-catch { font: 900 clamp(32px, 3.6vw, 54px)/1.35 var(--font-noto-jp); color: var(--navy); margin: 28px 0 32px; }
+.lab-message-catch mark { background: linear-gradient(transparent 62%, rgba(181, 35, 16, .35) 0); color: inherit; }
+.lab-message-body > p:not(.lab-message-catch) { line-height: 2.1; margin: 0 0 1em; }
+
+/* ---------- GALLERY：横に流れる帯（3案）。上下に朱の線 ---------- */
+.lab-gal { overflow: hidden; border-block: 5px solid var(--red); display: grid; }
+.lab-gal-row { display: flex; width: max-content; animation: marqueeLeft 60s linear infinite; }
+.lab-gal-row--rev { animation-name: marqueeRight; }
+.lab-gal-row:hover { animation-play-state: paused; }
+.lab-gal figure { margin: 0; flex: none; position: relative; }
+.lab-gal img { display: block; }
+@media (prefers-reduced-motion: reduce) { .lab-gal-row { animation: none; } }
+/* ① ポラロイド2段 */
+.lab-gal--pola { background: var(--navy); padding: 80px 0; gap: 34px; }
+.lab-gal--pola figure { margin-right: 28px; background: #fff; padding: 10px 10px 30px; box-shadow: 0 10px 24px rgba(0, 0, 0, .3); rotate: -3deg; }
+.lab-gal--pola figure:nth-child(even) { rotate: 3deg; translate: 0 14px; }
+.lab-gal--pola img { width: clamp(220px, 21vw, 330px); }
+/* ② かるた札1段 */
+.lab-gal--karuta { background: var(--navy) url(/images/service-bg.png) center / cover; padding: 90px 0 100px; }
+.lab-gal--karuta figure {
+  margin-right: 34px; width: clamp(200px, 18vw, 270px); aspect-ratio: 3 / 4; padding: 10px;
+  background: #fffaf0; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 6px 8px 0 rgba(0, 0, 0, .3); rotate: -4deg;
+}
+.lab-gal--karuta figure:nth-child(even) { rotate: 3deg; translate: 0 18px; }
+.lab-gal--karuta figure:nth-child(3n) { rotate: -1deg; translate: 0 -10px; }
+.lab-gal--karuta img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.lab-gal--karuta .lab-emaki-seal { position: absolute; top: -16px; right: -16px; width: 50px; height: 50px; font-size: 23px; z-index: 1; }
+/* ③ 大判1段 */
+.lab-gal--plain { background: var(--cream); }
+.lab-gal--plain figure { margin-right: 6px; }
+.lab-gal--plain img { height: clamp(260px, 32vw, 460px); width: auto; }
+
+/* ---------- MESSAGE：代表の写真とコピーを大きく（既存コンポーネントを実験ページ内だけ上書き） ---------- */
+@media (min-width: 1024px) {
+  .lab #message { padding-left: 4vw !important; padding-right: 4vw !important; }
+  .lab .msg-grid { grid-template-columns: 1fr 1.5fr !important; }
+  /* 代表の写真：画面1枚（ヘッダーの下）に全身が収まる範囲で最大にする。626×919 の画像 */
+  .lab .msg-grid > div:first-child > div:first-of-type {
+    width: min(116%, calc((100svh - 110px) * 626 / 919)) !important; margin-left: auto !important; margin-right: auto !important;
+  }
+  .lab .msg-grid > div:last-child > img { width: 130% !important; max-width: none; margin-left: -30% !important; position: relative; z-index: 1; } /* コピー。写真側へはみ出させる */
+}
+
+/* ---------- COMPANY ---------- */
+.lab-company { padding: 130px 6vw 140px; background: var(--paper); }
+.lab-company-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: stretch; }
+.lab-company-dl { margin: 0; background: #fff; border: 3px solid var(--ink); border-radius: 28px; padding: 16px 40px; }
+.lab-company-dl div { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 22px 0; border-bottom: 2px dashed rgba(34, 32, 28, .2); }
+.lab-company-dl div:last-child { border-bottom: 0; }
+.lab-company-dl dt { font: 900 15px/1.8 var(--font-noto-jp); color: var(--red); }
+.lab-company-dl dd { margin: 0; line-height: 1.8; }
+.lab-company-dl dd a { text-decoration: underline !important; }
+.lab-company-map { width: 100%; height: 100%; min-height: 380px; border: 3px solid var(--ink); border-radius: 28px; }
+
+/* ---------- LAB 02 改：PROCESS（既存）→ WORKS（既存カード×横移動） ---------- */
+.lab-process2 { background: #fff; }
+.lab-works2 {
+  position: relative; margin-top: -1px; padding-top: clamp(150px, 17vw, 260px);
+  background: var(--navy) url(/images/works-bg.png) center top / cover; color: #fff;
+}
+.lab-works2-people {
+  position: absolute; z-index: 10; left: 50%; top: clamp(-130px, -8vw, -70px); translate: -50% 0;
+  width: clamp(320px, 48vw, 620px); pointer-events: none;
+}
+.lab-works2-pin { height: 360vh; view-timeline: --works block; }
+.lab-track2 { gap: clamp(16px, 2vw, 28px); align-items: stretch; }
+.lab-works2-head { flex: none; width: 24vw; align-self: center; }
+
+.lab-works2-head p { margin: 12px 0 28px; font: 800 clamp(20px, 2vw, 32px)/1 var(--font-noto-jp); }
+.lab-works2-head .lab-more { margin: 0; }
+.lab-works2-head .lab-more i { background: #fff; color: var(--navy); }
+.lab-track2 .work-card { color: var(--ink) !important; }
+@supports not (animation-timeline: view()) { .lab-works2-pin { height: auto; } }
+@media (prefers-reduced-motion: reduce) { .lab-works2-pin { height: auto; } }
+
+/* ---------- STRENGTH：絵巻（縦書き・右から左）。軸は問い合わせの掛け軸と同じ線画 ---------- */
+.lab-emaki-sec { background: var(--navy) url(/images/service-bg.png) center / cover; color: #fff; padding: 130px 6vw 150px; }
+.lab-emaki-sec .lab-head > p { font-size: clamp(18px, 1.8vw, 26px); font-weight: 900; }
+.lab-emaki { position: relative; padding: 0 34px; }
+.lab-emaki::before, .lab-emaki::after { /* 左右の軸 */
+  content: ""; position: absolute; z-index: 2; top: -30px; bottom: -30px; width: 22px; border-radius: 4px;
+  background: var(--red); border: 3px solid var(--ink); box-shadow: 4px 6px 0 rgba(0, 0, 0, .25);
+}
+.lab-emaki::before { left: 16px; }
+.lab-emaki::after { right: 16px; }
+.lab-emaki-paper {
+  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row-reverse; /* 壱が右端 */
+  background: #fffaf0; color: var(--ink); border: solid var(--ink); border-width: 3px 0;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, .18);
+}
+.lab-emaki-paper li {
+  flex: 1; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 28px; padding: 44px 20px 52px;
+  border-left: 2px dashed rgba(34, 32, 28, .25);
+}
+.lab-emaki-paper li:last-child { border-left: 0; }
+.lab-emaki-top { display: grid; justify-items: center; gap: 18px; }
+.lab-emaki-seal {
+  width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; rotate: -6deg;
+  background: var(--red); color: #fff; font: 900 28px/1 var(--font-noto-jp);
+  box-shadow: 0 0 0 3px #fffaf0, 0 0 0 5px var(--red);
+}
+.lab-emaki-top img { height: 84px; width: auto; }
+.lab-emaki-text { writing-mode: vertical-rl; height: 400px; }
+.lab-emaki-text h3 {
+  margin: 0 0 0 22px; font: 900 clamp(22px, 2vw, 28px)/1.5 var(--font-noto-jp); color: var(--navy); letter-spacing: .06em;
+  text-wrap: balance;
+}
+.lab-emaki-text p { margin: 0; font-size: 16px; line-height: 2.1; letter-spacing: .04em; }
+
+/* ---------- WORKS：札を散らしたようなばらつき（形は同じ、位置と傾きだけ変える） ---------- */
+.lab-track2 { align-items: center; }
+.lab-track2 .work-card:nth-of-type(5n+1) { translate: 0 3vh;  rotate: -1.5deg; }
+.lab-track2 .work-card:nth-of-type(5n+2) { translate: 0 -5vh; rotate: 1.2deg; }
+.lab-track2 .work-card:nth-of-type(5n+3) { translate: 0 5vh;  rotate: -0.8deg; }
+.lab-track2 .work-card:nth-of-type(5n+4) { translate: 0 -3vh; rotate: 1.8deg; }
+.lab-track2 .work-card:nth-of-type(5n)   { translate: 0 4vh;  rotate: -1.2deg; }
+
+/* ---------- 掛け軸型の問い合わせ：細い軸＋紙。平面的な線画（SERVICEカードと同じ太線）で描く ---------- */
+.lab-kake { --w: min(1120px, 86vw); width: 100%; display: grid; justify-items: center; position: relative; z-index: 2; scroll-margin-top: 100px; }
+.lab-kake-rod { /* 軸：紺の棒＋両端に朱のつまみ */
+  position: relative; z-index: 2; width: calc(var(--w) + 72px); height: 22px; border-radius: 4px;
+  background: var(--navy); border: 3px solid var(--ink);
+}
+.lab-kake-rod::before, .lab-kake-rod::after {
+  content: ""; position: absolute; top: 50%; translate: 0 -50%; width: 22px; height: 34px; border-radius: 6px;
+  background: var(--red); border: 3px solid var(--ink);
+}
+.lab-kake-rod::before { left: -14px; }
+.lab-kake-rod::after { right: -14px; }
+.lab-kake-paper {
+  width: var(--w); margin: -3px 0; background: #fffaf0; border: solid var(--ink); border-width: 0 3px;
+  background-image: linear-gradient(rgba(23, 66, 100, .08), transparent 40px); /* 軸の下の影 */
+}
+.lab-kake-teaser { display: grid; justify-items: center; gap: 18px; padding: 44px 24px 40px; }
+.lab-kake-jump { font: 700 13px/1 var(--font-noto-jp); opacity: .7; text-decoration: underline !important; text-underline-offset: 4px; }
+.lab-kake-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 1s cubic-bezier(.3, .7, .2, 1); text-align: left; }
+.lab-kake-body > div { min-height: 0; overflow: hidden; }
+.lab-kake.is-open .lab-kake-body { grid-template-rows: 1fr; }
+.lab-cta:has(.lab-kake.is-open) .lab-cta-person { display: none; }
+
+/* ---------- PROCESS 改：道・人物は既存のまま。写真と文字を1枚の札にまとめ、高さを詰める ---------- */
+.lab-proc { min-height: 86vw; } /* 既存は 103vw */
+.lab-proc::after { background-size: 100% 100%; } /* 道の絵を縦に詰める */
+.lab-proc .process-intro { top: 4.5%; }
+.lab-proc .process-lead { font-size: clamp(13px, 1.05vw, 17px); }
+.lab-proc-card {
+  margin-top: 6.5%; padding: 0 16px 16px; text-align: center;
+  background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 rgba(23, 66, 100, .18);
+}
+.lab-proc-photo { /* 札の上辺にまたがる丸写真。墨の縁＋朱の細い輪 */
+  width: 58%; aspect-ratio: 1; margin: -29% auto 12px; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--ink); box-shadow: 0 0 0 5px #fff, 0 0 0 7px var(--red);
+}
+.lab-proc-photo img { width: 118%; max-width: none; margin: -4% 0 0 -9%; } /* 画像の丸写真だけを切り出す */
+.lab-proc-label span {
+  position: absolute; left: 12%; top: 0; translate: 0 -70%; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--red); color: #fff; font: 900 17px/1 var(--font-noto);
+  box-shadow: 0 0 0 3px #fff; rotate: -8deg;
+}
+.lab-proc-label h3 { margin: 0 0 6px; font: 900 clamp(15px, 1.45vw, 22px)/1.3 var(--font-noto-jp); color: var(--navy); }
+.lab-proc-label p { margin: 0; font-size: clamp(11px, .95vw, 14.5px); line-height: 1.7; text-align: left; }
+
+/* ---------- 強みの見せ方 比較（/lab/strength） ---------- */
+.lab-st-nav { margin: 0; padding: 14px 6vw; background: #000; color: #fff; font: 700 13px/1.4 var(--font-noto-jp); }
+.lab-st-nav a { text-decoration: underline !important; }
+.lab-st-head > p { font-size: clamp(18px, 1.8vw, 26px); font-weight: 900; }
+
+/* ① かるた */
+.lab-st1 { background: var(--navy) url(/images/service-bg.png) center / cover; color: #fff; padding: 130px 6vw 150px; }
+.lab-st1 ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 48px; }
+.lab-st1 li { display: flex; align-items: center; }
+.lab-st1-e { /* 絵札 */
+  position: relative; z-index: 1; flex: none; width: 150px; aspect-ratio: 3 / 4; display: grid; place-items: center;
+  background: #fffaf0; border: 3px solid var(--ink); border-radius: 10px; rotate: -5deg;
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, .3);
+}
+.lab-st1 li:nth-child(even) .lab-st1-e { rotate: 4deg; }
+.lab-st1-e img { width: 74%; }
+.lab-st1-e .lab-emaki-seal { position: absolute; top: -18px; left: -18px; width: 52px; height: 52px; font-size: 24px; }
+.lab-st1-yomi { /* 読み札 */
+  flex: 1; margin-left: -18px; padding: 28px 28px 28px 44px; min-height: 190px;
+  background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 10px; box-shadow: 6px 8px 0 rgba(0, 0, 0, .3);
+}
+.lab-st1-yomi h3 { margin: 0 0 12px; font: 900 clamp(19px, 1.7vw, 25px)/1.45 var(--font-noto-jp); color: var(--navy); }
+.lab-st1-yomi p { margin: 0; font-size: 14.5px; line-height: 1.9; }
+
+/* ② 短冊 */
+.lab-st2 { background: var(--paper); padding: 130px 6vw 150px; }
+.lab-st2 ol {
+  list-style: none; margin: 0; padding: 34px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px;
+  border-top: 5px solid var(--red); /* 短冊を吊る紐 */
+}
+.lab-st2 li { display: grid; justify-items: center; align-content: start; gap: 22px; }
+.lab-st2-tan {
+  position: relative; margin-top: -34px; padding: 74px 26px 34px; height: 540px; writing-mode: vertical-rl;
+  background: var(--navy); color: var(--cream); border: 3px solid var(--ink); box-shadow: 6px 8px 0 rgba(23, 66, 100, .2);
+  rotate: -1.5deg; transform-origin: top center;
+}
+.lab-st2 li:nth-child(even) .lab-st2-tan { rotate: 1.5deg; margin-top: -14px; }
+.lab-st2-tan::before { /* 紐を通す穴 */
+  content: ""; position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink);
+}
+.lab-st2-tan .lab-emaki-seal { position: absolute; top: 44px; left: 50%; translate: -50% 0; writing-mode: horizontal-tb; width: 46px; height: 46px; font-size: 22px; box-shadow: none; }
+.lab-st2-tan h3 { margin: 40px 0 0; font: 900 clamp(20px, 1.8vw, 26px)/1.6 var(--font-noto-jp); letter-spacing: .08em; text-wrap: balance; }
+.lab-st2 li > img { height: 76px; width: auto; }
+.lab-st2 li > p { margin: 0; font-size: 14.5px; line-height: 1.9; }
+
+/* ③ お品書き：白基調。朱は差し色（番号の輪郭・小さな英字・挿絵の丸枠）だけに使う */
+.lab-st3 { background: var(--navy) url(/images/service-bg.png) center / cover; padding: 130px 6vw 150px; }
+.lab-st3-sheet {
+  display: grid; grid-template-columns: auto 1fr; gap: 0 56px; padding: 56px 56px 40px;
+  background: #fffaf0; border: 3px solid var(--ink); outline: 3px solid var(--cream); outline-offset: 8px; box-shadow: 0 16px 0 rgba(0, 0, 0, .18);
+}
+.lab-st3-sheet h2 {
+  margin: 0; writing-mode: vertical-rl; font: 900 clamp(26px, 2.6vw, 40px)/1.4 var(--font-noto-jp); color: var(--navy); letter-spacing: .12em;
+  padding-left: 40px; border-left: 3px solid var(--ink);
+}
+.lab-st3-sheet h2 small { display: block; font: 900 13px/1 var(--font-noto); letter-spacing: .3em; color: var(--red); margin-left: 14px; }
+.lab-st3-sheet ol { list-style: none; margin: 0; padding: 0; }
+.lab-st3-sheet li { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; padding: 30px 0; border-bottom: 2px dashed rgba(34, 32, 28, .25); }
+.lab-st3-sheet li:first-child { padding-top: 0; }
+.lab-st3-sheet li:last-child { border-bottom: 0; }
+.lab-st3-no { font: 900 clamp(56px, 6vw, 92px)/1 var(--font-noto); color: transparent; -webkit-text-stroke: 2px var(--red); }
+.lab-st3-sheet h3 { margin: 0 0 10px; font: 900 clamp(20px, 1.9vw, 28px)/1.4 var(--font-noto-jp); color: var(--navy); }
+.lab-st3-sheet p { margin: 0; font-size: 15px; line-height: 1.9; }
+.lab-st3-icon { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--red); display: grid; place-items: center; rotate: -5deg; }
+.lab-st3-icon img { width: 66%; }
+
+/* ---------- MESSAGE：自己紹介（左）と本文（右）の下端を揃える ---------- */
+@media (min-width: 1024px) {
+  .lab .msg-grid > div:last-child { align-self: end; }
+}
+
+/* ---------- MESSAGE の見出し：既存コンポーネント内のタイトル画像を隠し、ほかと同じ文字のタイトルを上に置く ---------- */
+.lab-msg-head { background: var(--color-bg-cream-light); padding: 120px 4vw 0; margin: 0; }
+.lab .lab-msg-head + #message { padding-top: 24px !important; }
+.lab .lab-msg-head + #message .msg-grid > div:first-child > img,
+.lab .lab-msg-head + #message .msg-grid > div:first-child > p:first-of-type { display: none !important; }
+.lab-proc .lab-big { font-size: clamp(46px, 5.2vw, 80px); }
+
+/* ---------- 確認用の目次 ---------- */
+.lab-index { max-width: 880px; margin: 0 auto; padding: 64px 24px 120px; font-family: var(--font-noto-jp); }
+.lab-index h1 { font-size: 26px; color: var(--navy); margin: 0 0 8px; }
+.lab-index h2 { font-size: 18px; margin: 44px 0 6px; padding-left: 12px; border-left: 5px solid var(--red); }
+.lab-index section > p, .lab-index > p { margin: 0 0 12px; color: #555; font-size: 14px; }
+.lab-index ul { margin: 0; padding: 0; list-style: none; }
+.lab-index li { padding: 10px 0; border-bottom: 1px solid #ddd; }
+.lab-index a { color: var(--navy) !important; font-weight: 700; text-decoration: underline !important; }
+.lab-index code { color: #888; font-size: 12px; margin-left: 8px; }
+.lab-toc {
+  position: fixed; left: 16px; bottom: 16px; z-index: 1000; padding: 10px 16px; border-radius: 999px;
+  background: var(--navy, #174264); color: #fff !important; font: 700 13px/1 var(--font-noto-jp); box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  border: 2px solid #fff; /* 紺地のセクションの上でも見えるように */
+}

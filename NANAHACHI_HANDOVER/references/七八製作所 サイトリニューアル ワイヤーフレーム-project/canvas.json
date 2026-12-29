@@ -1,0 +1,117 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 5600,
+      "title": "トップページ",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Service.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 4200,
+      "title": "事業一覧",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Works.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 3000,
+      "title": "実績一覧＋事例詳細",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Contact.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "title": "お問い合わせ",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Svc-Web.dc.html",
+      "x": 0,
+      "y": 6240,
+      "w": 1440,
+      "h": 6400,
+      "title": "事業詳細｜Web制作",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Svc-System.dc.html",
+      "x": 1520,
+      "y": 6240,
+      "w": 1440,
+      "h": 6400,
+      "title": "事業詳細｜システム開発",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Svc-DX.dc.html",
+      "x": 3040,
+      "y": 6240,
+      "w": 1440,
+      "h": 6400,
+      "title": "事業詳細｜DX化診断",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Svc-Creative.dc.html",
+      "x": 4560,
+      "y": 6240,
+      "w": 1440,
+      "h": 6400,
+      "title": "事業詳細｜撮影・映像制作",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Svc-Recruit.dc.html",
+      "x": 6080,
+      "y": 6240,
+      "w": 1440,
+      "h": 6400,
+      "title": "事業詳細｜人材採用・採用支援",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "title",
+      "x": 0,
+      "y": -320,
+      "w": 240,
+      "maxW": 6000,
+      "text": "七八製作所 サイトリニューアル WF（route-zero.com 構成ベース）",
+      "kind": "title1"
+    },
+    {
+      "id": "svcrow",
+      "x": 0,
+      "y": 5920,
+      "w": 240,
+      "maxW": 7520,
+      "text": "事業詳細ページ（ISSUE / APPROACH / STRENGTHS / SCOPE / CASES / PRICE / PROCESS / FAQ）",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

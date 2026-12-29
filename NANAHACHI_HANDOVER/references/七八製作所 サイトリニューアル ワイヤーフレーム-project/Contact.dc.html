@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>七八製作所 お問い合わせ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1F2A44;background:#fff}
+a{color:#1F2A44}a:hover{color:#B4501A}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9ECEF;border:1px dashed #8A94A3;display:flex;align-items:center;justify-content:center;color:#4B5563;font-size:13px;text-align:center;padding:12px;box-sizing:border-box}
+.en{font-size:13px;letter-spacing:.2em;color:#B4501A;font-weight:700;margin:12px 0 0}
+.card{border:1px solid #D5DAE0;border-radius:8px;padding:24px;background:#fff;box-sizing:border-box}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.lg{font-size:14px;font-weight:700}
+.req{font-size:11px;color:#fff;background:#B4501A;padding:1px 6px;border-radius:3px;margin-left:6px}
+.in{min-height:48px;border:1px solid #8A94A3;border-radius:6px;padding:0 12px;font-size:15px;font-family:inherit;box-sizing:border-box;width:100%;background:#fff}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid #D5DAE0;border-radius:6px;padding:0 12px;font-size:14px}
+</style>
+</helmet>
+<div style="width:100%;min-width:0">
+
+<header style="border-bottom:1px solid #E5E7EB">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none"><div class="ph" style="width:44px;height:44px;padding:0;font-size:11px">ロゴ</div><span style="font-size:20px;font-weight:700">七八製作所</span></a>
+<nav aria-label="グローバルナビ" style="display:flex;flex-wrap:wrap;gap:22px;font-size:14px"><a href="Service.dc.html" style="text-decoration:none">サービス</a><a href="Works.dc.html" style="text-decoration:none">実績</a><a href="Main.dc.html" style="text-decoration:none">トップ</a></nav>
+</div>
+</header>
+
+<section style="background:#F8F9FA;padding:64px 0 48px">
+<div class="wrap">
+<div style="font-size:12px;color:#4B5563">トップ ＞ お問い合わせ</div>
+<p class="en">CONTACT</p>
+<h1 style="font-size:40px;margin:8px 0 0">ご相談・お見積り（無料）</h1>
+<p style="font-size:15px;line-height:1.9;color:#374151">「まだ何を頼むか決まっていない」段階でも歓迎です。[◯営業日以内]に担当者からご連絡します。</p>
+</div>
+</section>
+
+<section style="padding:56px 0 96px">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+<form class="card" style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<fieldset style="border:0;padding:0;margin:0">
+<legend class="lg">ご相談内容（複数選択可）<span class="req">必須</span></legend>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px">
+<label class="ck"><input type="checkbox"> Web制作</label>
+<label class="ck"><input type="checkbox"> システム開発</label>
+<label class="ck"><input type="checkbox"> DX化診断</label>
+<label class="ck"><input type="checkbox"> 写真・動画制作</label>
+<label class="ck"><input type="checkbox"> 人材採用・採用支援</label>
+<label class="ck"><input type="checkbox"> パンフレット</label>
+<label class="ck"><input type="checkbox"> 資料ダウンロード</label>
+<label class="ck"><input type="checkbox"> その他</label>
+</div>
+</fieldset>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div class="f"><label for="co">会社名</label><input id="co" class="in" type="text"></div>
+<div class="f"><label for="nm">お名前<span class="req">必須</span></label><input id="nm" class="in" type="text"></div>
+<div class="f"><label for="em">メールアドレス<span class="req">必須</span></label><input id="em" class="in" type="email"></div>
+<div class="f"><label for="tl">電話番号</label><input id="tl" class="in" type="tel"></div>
+<div class="f"><label for="bg">ご予算</label><select id="bg" class="in"><option>未定・相談したい</option><option>〜30万円</option><option>30〜100万円</option><option>100〜300万円</option><option>300万円〜</option></select></div>
+<div class="f"><label for="dl">ご希望の時期</label><select id="dl" class="in"><option>未定</option><option>1ヶ月以内</option><option>3ヶ月以内</option><option>半年以内</option></select></div>
+</div>
+<div class="f"><label for="hw">どこで七八製作所を知りましたか？</label><select id="hw" class="in"><option>検索</option><option>SNS</option><option>ご紹介</option><option>広告</option><option>その他</option></select></div>
+<div class="f"><label for="ms">ご相談内容の詳細<span class="req">必須</span></label><textarea id="ms" class="in" style="min-height:160px;padding:12px;resize:vertical" placeholder="現状の課題や、参考にしたいサイト・動画があればご記入ください"></textarea></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px"><input type="checkbox"> <span><a href="#">プライバシーポリシー</a>に同意する</span></label>
+<button type="button" style="min-height:56px;border:0;border-radius:999px;background:#B4501A;color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer">入力内容を確認する</button>
+</form>
+
+<aside style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
+<div class="card"><div class="lg">お電話でのご相談</div><div style="font-size:24px;font-weight:700;margin-top:8px">[電話番号]</div><div style="font-size:13px;color:#4B5563">平日 8:30〜17:30</div></div>
+<div class="card"><div class="lg">LINEで気軽に相談</div><div class="ph" style="width:120px;height:120px;margin-top:10px">QRコード</div></div>
+<div class="card"><div class="lg">お問い合わせ後の流れ</div>
+<ol style="margin:10px 0 0;padding-left:20px;font-size:14px;line-height:2">
+<li>担当者からご連絡（[◯営業日以内]）</li>
+<li>オンライン／訪問ヒアリング（無料）</li>
+<li>ご提案・お見積り</li>
+<li>ご契約・制作スタート</li>
+</ol></div>
+<div class="card" style="background:#F8F9FA"><div class="lg">資料ダウンロード</div><p style="font-size:13px;color:#4B5563;line-height:1.7;margin:6px 0 0">会社案内・料金表・事例集（PDF）</p></div>
+</aside>
+
+</div>
+</section>
+
+<footer style="padding:32px 0;border-top:1px solid #E5E7EB"><div class="wrap" style="font-size:12px;color:#4B5563">© 七八製作所</div></footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

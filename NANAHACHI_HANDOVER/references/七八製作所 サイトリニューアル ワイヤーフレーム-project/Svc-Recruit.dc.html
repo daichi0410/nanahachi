@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>七八製作所 人材採用・採用支援</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1F2A44;background:#fff}
+a{color:#1F2A44}a:hover{color:#B4501A}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9ECEF;border:1px dashed #8A94A3;display:flex;align-items:center;justify-content:center;color:#4B5563;font-size:13px;text-align:center;padding:12px;box-sizing:border-box;line-height:1.6}
+.lbl{display:inline-block;font-size:11px;letter-spacing:.1em;color:#4B5563;border:1px solid #B8C0CA;padding:2px 8px;border-radius:2px;background:#fff}
+.en{font-size:14px;letter-spacing:.2em;color:#B4501A;font-weight:700;margin:0}
+.h2{font-size:30px;font-weight:700;margin:8px 0 0;line-height:1.45}
+.lead{font-size:15px;line-height:1.9;color:#374151;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;box-sizing:border-box}
+.btn-o{background:#B4501A;color:#fff}.btn-o:hover{color:#fff;background:#93410F}
+.btn-l{border:2px solid #1F2A44;color:#1F2A44}
+.card{border:1px solid #D5DAE0;border-radius:8px;padding:24px;background:#fff;box-sizing:border-box}
+.sec{padding:96px 0;border-top:1px solid #E5E7EB}
+.gray{background:#F8F9FA}
+.num{font-size:28px;font-weight:700;color:#B4501A;line-height:1}
+.t{font-size:14px;line-height:1.9;color:#374151;margin:8px 0 0}
+.chip{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;background:#F1F3F5;color:#374151;margin:0 6px 6px 0}
+</style>
+</helmet>
+<div style="width:100%;min-width:0">
+
+<header style="border-bottom:1px solid #E5E7EB;background:#fff">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none"><div class="ph" style="width:44px;height:44px;padding:0;font-size:11px">ロゴ</div><span style="font-size:20px;font-weight:700">七八製作所</span></a>
+<nav aria-label="グローバルナビ" style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:14px">
+<a href="Service.dc.html" style="text-decoration:none;font-weight:700">サービス</a><a href="Works.dc.html" style="text-decoration:none">実績</a><a href="Main.dc.html" style="text-decoration:none">トップ</a>
+<a href="Contact.dc.html" class="btn btn-o" style="min-height:44px;padding:0 22px">無料相談</a>
+</nav>
+</div>
+</header>
+
+<section class="gray" style="padding:56px 0 64px">
+<div class="wrap">
+<div style="font-size:12px;color:#4B5563">トップ ＞ <a href="Service.dc.html">サービス</a> ＞ {{s.name}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;margin-top:24px">
+<div style="flex:999 1 480px;min-width:0">
+<span class="lbl">01 HERO</span>
+<p class="en" style="margin-top:12px">{{s.en}}</p>
+<h1 style="font-size:40px;line-height:1.4;margin:10px 0 0;white-space:pre-line">{{s.catch}}</h1>
+<p class="lead">{{s.lead}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a href="Contact.dc.html" class="btn btn-o">{{s.name}}について相談する</a><a href="#cases" class="btn btn-l">実績を見る</a></div>
+</div>
+<div class="ph" style="flex:1 1 380px;aspect-ratio:4/3">{{s.visual}}</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px">
+<sc-for list="{{s.stats}}" as="st" hint-placeholder-count="3">
+<div class="card" style="padding:18px;text-align:center"><div style="font-size:28px;font-weight:700">{{st.v}}</div><div style="font-size:13px;color:#4B5563;margin-top:4px">{{st.k}}</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<nav aria-label="事業の切り替え" style="border-bottom:1px solid #E5E7EB;background:#fff">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
+<a href="{{tb.href}}" class="btn" style="{{tb.style}}">{{tb.label}}</a>
+</sc-for>
+</div>
+</nav>
+
+<section class="sec" id="issue">
+<div class="wrap">
+<span class="lbl">02 ISSUE</span>
+<p class="en" style="margin-top:12px">ISSUE</p>
+<h2 class="h2">{{s.issueTitle}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:36px">
+<sc-for list="{{issues}}" as="is" hint-placeholder-count="6">
+<div class="card" style="display:flex;gap:16px;align-items:flex-start"><div class="num" style="font-size:22px;min-width:36px">{{is.n}}</div><p style="margin:0;font-size:15px;line-height:1.8;font-weight:500">{{is.t}}</p></div>
+</sc-for>
+</div>
+<div class="card gray" style="margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border:0">
+<p style="margin:0;font-weight:700;font-size:17px">ひとつでも当てはまったら、まずはお話を聞かせてください。</p>
+<a href="Contact.dc.html" class="btn btn-o">その課題を相談する</a>
+</div>
+</div>
+</section>
+
+<section class="sec gray" id="approach">
+<div class="wrap">
+<span class="lbl">03 APPROACH</span>
+<p class="en" style="margin-top:12px">APPROACH</p>
+<h2 class="h2">{{s.approachTitle}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:36px">
+<sc-for list="{{approach}}" as="ap" hint-placeholder-count="3">
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px"><div class="num">{{ap.n}}</div><div style="font-size:13px;letter-spacing:.15em;color:#4B5563;font-weight:700">{{ap.en}}</div></div>
+<div class="ph" style="aspect-ratio:16/9">{{ap.img}}</div>
+<h3 style="margin:0;font-size:19px">{{ap.h}}</h3>
+<p class="t" style="margin:0">{{ap.t}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="sec" id="strengths">
+<div class="wrap">
+<span class="lbl">04 STRENGTHS</span>
+<p class="en" style="margin-top:12px">STRENGTHS</p>
+<h2 class="h2">七八製作所が選ばれる 3つの強み</h2>
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:36px">
+<sc-for list="{{strengths}}" as="sg" hint-placeholder-count="3">
+<div class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div class="num" style="font-size:44px;min-width:72px">{{sg.n}}</div>
+<div style="flex:1 1 360px;min-width:0">
+<h3 style="margin:0;font-size:21px">{{sg.h}}</h3>
+<p class="t">{{sg.t}}</p>
+<p style="margin:12px 0 0;font-size:13px;color:#4B5563;border-top:1px dashed #D5DAE0;padding-top:10px">根拠：{{sg.proof}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="sec gray" id="scope">
+<div class="wrap">
+<span class="lbl">05 SCOPE</span>
+<p class="en" style="margin-top:12px">SCOPE</p>
+<h2 class="h2">対応領域</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px">
+<sc-for list="{{scope}}" as="sc" hint-placeholder-count="5">
+<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="ph" style="height:96px">イメージ</div><h3 style="margin:0;font-size:16px">{{sc.h}}</h3><p class="t" style="margin:0;font-size:13px">{{sc.t}}</p></div>
+</sc-for>
+</div>
+<sc-if value="{{hasTech}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="margin-top:24px">
+<p style="margin:0;font-weight:700">対応可能な技術スタック</p>
+<dl style="display:grid;grid-template-columns:120px 1fr;gap:10px 20px;margin:16px 0 0;font-size:14px">
+<dt style="color:#4B5563">言語</dt><dd style="margin:0">[例：PHP / JavaScript・TypeScript / Python]</dd>
+<dt style="color:#4B5563">フレームワーク</dt><dd style="margin:0">[例：Laravel / Next.js / WordPress]</dd>
+<dt style="color:#4B5563">インフラ</dt><dd style="margin:0">[例：AWS / Vercel / レンタルサーバー]</dd>
+<dt style="color:#4B5563">DB</dt><dd style="margin:0">[例：MySQL / PostgreSQL]</dd>
+<dt style="color:#4B5563">その他</dt><dd style="margin:0">[例：kintone・各種SaaS連携 / 生成AI活用]</dd>
+</dl>
+</div>
+</sc-if>
+</div>
+</section>
+
+<section class="sec" id="cases">
+<div class="wrap">
+<span class="lbl">06 CASES</span>
+<p class="en" style="margin-top:12px">CASES</p>
+<h2 class="h2">{{s.name}}の実績</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:36px">
+<sc-for list="{{cases}}" as="cs" hint-placeholder-count="3">
+<a href="Works.dc.html#detail" style="text-decoration:none;display:flex;flex-direction:column;gap:10px">
+<div class="ph" style="aspect-ratio:16/10">サムネイル</div>
+<div style="font-size:17px;font-weight:700">{{cs.title}}</div>
+<div style="font-size:13px;color:#4B5563;line-height:1.7">課題：[一行で]　／　提供価値：[一行で]</div>
+<div><span class="chip">{{cs.tag}}</span></div>
+</a>
+</sc-for>
+</div>
+<div style="margin-top:32px;text-align:center"><a href="Works.dc.html" class="btn btn-l">実績一覧を見る</a></div>
+</div>
+</section>
+
+<section class="sec gray" id="price">
+<div class="wrap">
+<span class="lbl">07 PRICE</span>
+<p class="en" style="margin-top:12px">PRICE</p>
+<h2 class="h2">料金の目安</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px">
+<sc-for list="{{prices}}" as="pr" hint-placeholder-count="3">
+<div class="card"><div style="font-size:13px;color:#4B5563">{{pr.k}}</div><div style="font-size:26px;font-weight:700;margin-top:8px">{{pr.v}}</div><p class="t" style="font-size:13px">{{pr.note}}</p></div>
+</sc-for>
+</div>
+<p style="font-size:13px;color:#4B5563;margin:16px 0 0">※メニュー選択式の明瞭会計です。内容を伺ったうえで、正式なお見積りをお出しします。</p>
+</div>
+</section>
+
+<section class="sec" id="process">
+<div class="wrap">
+<span class="lbl">08 PROCESS</span>
+<p class="en" style="margin-top:12px">PROCESS</p>
+<h2 class="h2">ご相談から{{s.goal}}までの進め方</h2>
+<ol style="list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<sc-for list="{{process}}" as="pc" hint-placeholder-count="7">
+<li class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:700;color:#B4501A;letter-spacing:.1em">STEP {{pc.n}}</div><div style="font-weight:700;font-size:15px">{{pc.h}}</div><div style="font-size:12px;color:#4B5563;line-height:1.7">{{pc.t}}</div></li>
+</sc-for>
+</ol>
+<p style="font-size:13px;color:#4B5563;margin:16px 0 0">目安期間：{{s.period}}</p>
+</div>
+</section>
+
+<section class="sec gray" id="faq">
+<div class="wrap">
+<span class="lbl">09 FAQ</span>
+<p class="en" style="margin-top:12px">FAQ</p>
+<h2 class="h2">よくあるご質問</h2>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:28px">
+<sc-for list="{{faq}}" as="fq" hint-placeholder-count="3">
+<details class="card"><summary style="font-weight:700;cursor:pointer;min-height:24px">Q. {{fq.q}}</summary><p class="t">A. {{fq.a}}</p></details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="sec" id="related">
+<div class="wrap">
+<span class="lbl">10 RELATED</span>
+<p class="en" style="margin-top:12px">RELATED</p>
+<h2 class="h2">あわせて相談されることが多いサービス</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px">
+<sc-for list="{{related}}" as="rl" hint-placeholder-count="2">
+<a href="{{rl.href}}" class="card" style="text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px"><span style="font-weight:700">{{rl.label}}</span><span aria-hidden="true">→</span></a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background:#1F2A44;color:#fff;padding:88px 0">
+<div class="wrap" style="text-align:center">
+<p style="font-size:14px;letter-spacing:.2em;font-weight:700;color:#F6B48A;margin:0">CONTACT US</p>
+<h2 style="font-size:30px;margin:10px 0 0;line-height:1.45">{{s.name}}に関するご相談はこちら</h2>
+<p style="font-size:15px;line-height:1.9;color:#E5E7EB">まだ要件が固まっていなくても大丈夫です。ご相談・お見積りは無料です。</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px">
+<a href="Contact.dc.html" class="btn" style="background:#F6B48A;color:#1F2A44">無料で相談する</a>
+<a href="Contact.dc.html" class="btn" style="border:2px solid #fff;color:#fff">料金表をダウンロード</a>
+</div>
+</div>
+</section>
+
+<footer style="padding:32px 0;border-top:1px solid #E5E7EB"><div class="wrap" style="font-size:12px;color:#4B5563">© 七八製作所</div></footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+renderVals() {
+var KEY = 'recruit';
+var D = {
+web: {
+name: 'Web制作', en: 'WEB PRODUCTION', file: 'Svc-Web.dc.html', goal: '公開・運用',
+catch: '“らしさ”が伝わり、\n問い合わせにつながるサイトを。',
+lead: '自社撮影の写真・動画と、取材から生まれた言葉で、会社の魅力をまっすぐ届けるWebサイトをつくります。公開後の集客の見える化まで伴走します。',
+visual: 'サイト制作イメージ（PC・スマホのモック）',
+stats: [{ v: '[◯◯]件', k: 'サイト制作実績' }, { v: '撮影〜実装', k: '一社完結' }, { v: '[◯]ヶ月', k: '平均制作期間' }],
+issueTitle: 'こんなWebの課題はありませんか？',
+issues: ['サイトが古く、スマホで見づらい。自分たちで更新もできない', '会社の雰囲気や働く人の魅力が、サイトから伝わらない', 'アクセスはあるのに、問い合わせや応募につながらない', '前に頼んだ制作会社では、どこにでもあるデザインになった', '公開後の保守やセキュリティが不安', '予約・EC・マッチングなど、仕組みも一緒につくりたい'],
+approachTitle: '会社を知ることから、伝わるサイトを設計します',
+approach: [
+{ en: 'MITATERU', h: '見立てる', t: 'ヒアリングと現場取材で、強みと「誰に・何を・どう伝えるか」を言語化します。', img: '取材・ヒアリング' },
+{ en: 'SHITATERU', h: '仕立てる', t: '撮影・コピー・デザイン・実装を一つの設計図で。素材も言葉も借り物にしません。', img: '撮影・デザイン' },
+{ en: 'WAKASERU', h: '沸かせる', t: 'GA4での計測、AI検索（AIO・GEO）対策、更新サポートで、公開後も育てます。', img: '分析・改善' }],
+strengths: [
+{ h: '撮影から実装まで、一社で完結', t: '自社機材とカメラマンで撮影するから、写真・動画・サイトのトーンがぶれません。', proof: '[自社機材リスト／撮影実績数]' },
+{ h: 'メニュー選択式の明瞭会計', t: 'ページ数・機能・演出を項目ごとに選べる料金表。「一式◯◯万円」にしません。', proof: '[料金表PDF]' },
+{ h: '公開後の安心まで設計', t: '月額の保守管理で更新・アップデートに対応。[サイバー保険オプション：検討中]', proof: '[保守プラン内容]' }],
+scope: [{ h: 'Webサイト制作', t: 'コーポレート・採用・サービスサイト' }, { h: 'LPサイト制作', t: '広告・キャンペーン用の1枚ページ' }, { h: 'EC・ポータルサイト構築', t: '商品販売・情報ポータル' }, { h: 'マッチングサイト構築', t: '求人・予約・仲介の仕組み' }, { h: 'アプリ開発', t: 'Web・スマホアプリ' }, { h: '保守管理（月額）', t: '更新・アップデート・監視' }],
+cases: [{ title: '日本豆腐協会 Webサイト', tag: 'Webサイト' }, { title: 'Hair & Make Lum Webサイト', tag: 'Webサイト' }, { title: '[事例3]', tag: 'LP' }],
+prices: [{ k: 'コーポレートサイト', v: '100万円〜', note: '6〜7ページ・撮影込み' }, { k: 'LP', v: '[◯◯]万円〜', note: '[内容]' }, { k: '保守管理', v: '月額[◯]万円〜', note: '[対応範囲]' }],
+process: [['お問い合わせ', 'フォーム・電話・LINE'], ['ヒアリング', '目的・課題・予算'], ['ご提案・お見積り', 'メニュー選択式'], ['取材・撮影', '自社機材で撮影'], ['デザイン', 'ワイヤー→デザイン'], ['実装・テスト', 'スマホ対応・計測設定'], ['公開・運用', '保守・改善提案']],
+period: '[◯〜◯ヶ月]',
+faq: [['予算が決まっていなくても相談できますか？', '[回答]'], ['写真や原稿がなくても大丈夫ですか？', '[回答：取材・撮影から対応]'], ['公開後、自分たちで更新できますか？', '[回答]']],
+related: ['creative', 'dx']
+},
+system: {
+name: 'システム開発', en: 'SYSTEM DEVELOPMENT', file: 'Svc-System.dc.html', goal: '運用',
+catch: '業務を理解してから、\nつくるシステム開発。',
+lead: '現場の流れを知ることから始めて、使う人が迷わない仕組みを設計・開発します。古いシステムの刷新や保守の引き継ぎもご相談ください。',
+visual: '開発イメージ（業務フロー図・管理画面）',
+stats: [{ v: '[◯◯]件', k: '開発実績' }, { v: '[◯◯]社', k: '保守運用中' }, { v: '[業務系◯%]', k: '業務系／Web系の比率' }],
+issueTitle: 'こんな開発課題はありませんか？',
+issues: ['Excelや紙での管理が限界にきている', '古いシステムのサポート終了（EOL）が迫っている', 'パッケージが業務に合わず、結局手作業が残っている', '前の開発会社と連絡が取れず、中身がブラックボックス', 'ECやWebサービスを始めたいが、何から決めればいいか分からない', '工場・設備の機械と連携した仕組みが欲しい'],
+approachTitle: '業務の理解から、最適なシステム構成を設計します',
+approach: [
+{ en: 'UNDERSTAND', h: '業務を知る', t: '現場ヒアリングと業務フローの可視化で、本当に困っているところを特定します。', img: '業務フロー図' },
+{ en: 'DESIGN', h: '構成を選ぶ', t: '既存SaaSの活用か、開発か。費用対効果で身の丈に合った構成をご提案します。', img: '構成図' },
+{ en: 'RUN', h: '使われ続けるまで伴走', t: '導入後の保守運用・改善・EOL対応まで。つくって終わりにしません。', img: '保守運用' }],
+strengths: [
+{ h: '現場の言葉で話せる', t: '石油・設備工事など実業を持つグループだから、ITの専門用語ではなく現場の言葉で要件を詰められます。', proof: '[グループ会社での導入事例]' },
+{ h: '使いやすい画面までデザイン', t: '制作会社ならではのUI設計で、マニュアルがなくても使える画面に。', proof: '[画面事例]' },
+{ h: '小さく始めて、育てる', t: 'いきなり大規模にせず、効果の出る機能から段階的に開発します。', proof: '[段階開発の事例]' }],
+scope: [{ h: '基幹システム刷新', t: '販売・在庫・会計まわり' }, { h: 'EC・Webサービス開発', t: '自社サービスの立ち上げ' }, { h: '保守運用・EOL対応', t: '引き継ぎ・延命・移行' }, { h: 'ECサイト・EC構築', t: 'カート・決済・受注管理' }, { h: '組込み・制御系への対応', t: '機械・設備との連携' }],
+cases: [{ title: '[システム事例1]', tag: '基幹刷新' }, { title: '[システム事例2]', tag: '保守運用' }, { title: '[システム事例3]', tag: 'EC構築' }],
+prices: [{ k: '小規模ツール開発', v: '[◯◯]万円〜', note: '[内容]' }, { k: '業務システム開発', v: '個別見積り', note: '要件定義後に確定' }, { k: '保守運用', v: '月額[◯]万円〜', note: '[対応範囲]' }],
+process: [['お問い合わせ', '概要の共有'], ['要件ヒアリング', '現場の確認'], ['業務分析', 'フローの可視化'], ['要件定義・お見積り', '範囲と費用を確定'], ['設計・開発', '画面→機能'], ['テスト・導入', '操作レクチャー'], ['保守運用', '改善・EOL対応']],
+period: '[◯〜◯ヶ月]',
+faq: [['仕様が固まっていなくても相談できますか？', '[回答]'], ['他社がつくったシステムの保守も引き継げますか？', '[回答]'], ['補助金は使えますか？', '[回答：公募状況により要確認]']],
+related: ['dx', 'web'], tech: true
+},
+dx: {
+name: 'DX化診断', en: 'DX CHECKUP', file: 'Svc-DX.dc.html', goal: '定着',
+catch: 'どこから手をつけるか、\nまず診断から。',
+lead: '請求・勤怠・顧客管理・SNSまで。今の業務を棚卸しして、ムダと属人化を見える化し、身の丈に合ったデジタル化をご提案します。',
+visual: '診断レポートのイメージ',
+stats: [{ v: '[◯◯]社', k: '診断実績' }, { v: '[◯]時間/月', k: '平均削減時間' }, { v: '[無料／◯万円]', k: '診断費用' }],
+issueTitle: 'こんな業務の悩みはありませんか？',
+issues: ['請求書を毎月手作業でつくっている', '勤怠をタイムカードや紙で集計している', '顧客情報が担当者ごとにバラバラ', '案件やタスクの進み具合が見えない', '営業活動が担当者まかせになっている', '在庫・商品の数が合わない', 'SNSを始めたいが、運用できる人がいない'],
+approachTitle: '業務の棚卸しから、ムリなく続くデジタル化を設計します',
+approach: [
+{ en: 'CHECK', h: '診断する', t: '1日の業務の流れをヒアリングし、手作業・二重入力・属人化ポイントを洗い出します。', img: '業務の棚卸し' },
+{ en: 'PRESCRIBE', h: '処方する', t: '既存ツールで済むならそれを。必要な部分だけ開発。費用対効果つきでご提案します。', img: '改善レポート' },
+{ en: 'SETTLE', h: '定着させる', t: '設定・データ移行・社内レクチャーまで伴走し、現場で使われる状態にします。', img: 'レクチャー' }],
+strengths: [
+{ h: '売り込まない診断', t: '開発ありきではなく、無料ツールや既存サービスで解決できるならそれをおすすめします。', proof: '[診断レポートのサンプル]' },
+{ h: '中小企業の現場を知っている', t: 'グループで石油・設備工事の会社を運営し、同じ悩みに向き合ってきました。', proof: '[グループでの改善事例]' },
+{ h: 'SNSや発信までまとめて相談', t: '業務改善だけでなく、SNS運用や採用発信まで同じ窓口で。', proof: '[SNS運用事例]' }],
+scope: [{ h: '請求書発行システム', t: '' }, { h: '勤怠入力業務', t: '' }, { h: '顧客管理システム', t: '' }, { h: 'タスク管理システム', t: '' }, { h: '営業システム', t: '' }, { h: '商品管理システム', t: '' }, { h: 'SNS運用', t: '' }],
+cases: [{ title: '[DX事例1：請求業務]', tag: '請求書' }, { title: '[DX事例2：勤怠]', tag: '勤怠' }, { title: '[DX事例3：SNS運用]', tag: 'SNS' }],
+prices: [{ k: 'DX化診断', v: '[無料／◯万円]', note: 'ヒアリング＋改善レポート' }, { k: 'ツール導入支援', v: '[◯◯]万円〜', note: '設定・移行・レクチャー' }, { k: 'SNS運用', v: '月額[◯◯]万円〜', note: '[投稿本数など]' }],
+process: [['お申し込み', 'フォームから'], ['ヒアリング', '1〜2時間'], ['業務の見える化', 'フロー整理'], ['診断レポート', '課題と優先順位'], ['改善のご提案', '費用対効果つき'], ['導入', '設定・移行'], ['定着支援', '運用フォロー']],
+period: '診断レポートまで[◯週間]',
+faq: [['診断だけでも依頼できますか？', '[回答]'], ['ITに詳しい社員がいなくても大丈夫ですか？', '[回答]'], ['どんな業種に対応していますか？', '[回答]']],
+related: ['system', 'web']
+},
+creative: {
+name: '撮影・映像制作', en: 'PHOTO & MOVIE', file: 'Svc-Creative.dc.html', goal: '活用',
+catch: '人と仕事の魅力を、\nまっすぐ映す。',
+lead: '写真撮影から、会社紹介・採用動画、CM、ショートドラマまで。現場取材で見つけた“らしさ”を、企画・脚本から撮影・編集まで一貫してかたちにします。',
+visual: '撮影現場の写真',
+stats: [{ v: '[◯◯]本', k: '映像制作実績' }, { v: '自社機材', k: '撮影〜編集を内製' }, { v: '[◯]業種', k: '撮影実績のある業種' }],
+issueTitle: 'こんな発信の悩みはありませんか？',
+issues: ['求人票だけでは、仕事の魅力が伝わらない', '周年や会社紹介の映像をつくりたいが、何から始めればいいか分からない', 'サイトの写真がスマホ撮影やフリー素材ばかり', 'CMやショートドラマで、SNSから認知を広げたい', '社員インタビューをしたいが、緊張して本音が出ない', '撮った素材を、サイトやSNSで使い回せていない'],
+approachTitle: '取材から、“らしさ”が伝わる映像を企画します',
+approach: [
+{ en: 'MITATERU', h: '見立てる', t: '現場取材とインタビューで伝えるべき魅力を見つけ、企画・脚本・絵コンテに落とし込みます。', img: '脚本・絵コンテ' },
+{ en: 'SHITATERU', h: '仕立てる', t: '自社機材で撮影・編集。現場の空気を壊さない少人数クルーで動きます。', img: '撮影・編集' },
+{ en: 'WAKASERU', h: '沸かせる', t: 'サイト・SNS・採用媒体・展示会へ。一度の撮影素材を何度も使える形で納品します。', img: '各媒体での展開' }],
+strengths: [
+{ h: '現場の撮影に強い', t: '工場・物流・設備工事など、現場で働く人の撮影を得意としています。', proof: '[現場撮影の事例]' },
+{ h: '企画・脚本から一貫', t: '構成・脚本・絵コンテまで自社で。撮るだけの外注になりません。', proof: '[脚本・絵コンテの事例]' },
+{ h: '一度の撮影で、まとめて素材化', t: '写真・動画・サイト用素材を同じ撮影日に。費用も手間も抑えます。', proof: '[パッケージ事例]' }],
+scope: [{ h: '写真撮影', t: '人物・現場・商品' }, { h: '動画撮影', t: '会社紹介・周年・サービス紹介' }, { h: 'CM撮影', t: 'Web CM・SNS広告' }, { h: 'ショートドラマ制作', t: '縦型・SNS向け' }, { h: '採用インタビュー', t: '社員・現場の声' }],
+cases: [{ title: '藤本物産 70周年記念動画', tag: '周年動画' }, { title: 'UNIROBO 紹介動画', tag: '紹介動画' }, { title: 'いちゃりばねーねー焼き鳥 PR動画', tag: 'PR動画' }],
+prices: [{ k: '写真撮影', v: '[◯]万円〜', note: '[半日／1日]' }, { k: '会社紹介・採用動画', v: '[◯◯]万円〜', note: '[尺・撮影日数]' }, { k: 'ショートドラマ', v: '[◯◯]万円〜', note: '[本数]' }],
+process: [['お問い合わせ', '目的・用途の共有'], ['ヒアリング', '伝えたいこと'], ['企画・構成', 'ご提案・お見積り'], ['脚本・絵コンテ', '内容の確定'], ['ロケハン・撮影', '自社機材で'], ['編集・確認', '修正[◯]回まで'], ['納品・活用', '媒体別に書き出し']],
+period: '[◯週間〜◯ヶ月]',
+faq: [['撮影に出演するのが社員でも大丈夫ですか？', '[回答]'], ['地方での撮影も対応できますか？', '[回答]'], ['撮影した写真を他の用途にも使えますか？', '[回答]']],
+related: ['web', 'recruit']
+},
+recruit: {
+name: '人材採用・採用支援', en: 'RECRUITING', file: 'Svc-Recruit.dc.html', goal: '入社・定着',
+catch: '伝えるから、出会うまで。\n現場職の採用をまるごと支援。',
+lead: '採用サイト・動画で魅力を伝え、人材紹介・派遣、現場職特化のBLUE HEROで出会いをつくる。入社後の定着まで一緒に考えます。',
+visual: '現場で働く人の写真',
+stats: [{ v: '[◯◯]名', k: '紹介・採用決定数' }, { v: '[◯◯]%', k: '定着率' }, { v: '現場職', k: '特化領域' }],
+issueTitle: 'こんな採用の悩みはありませんか？',
+issues: ['求人を出しても応募が来ない', '応募があっても現場に合わず、すぐ辞めてしまう', 'ドライバー・技術職など現場職の採用が特に難しい', '採用に時間をかけられる担当者がいない', '繁忙期だけ人手が欲しい', '求職者に会社の魅力を伝える材料がない'],
+approachTitle: '伝える・出会う・定着するを、一つの窓口で',
+approach: [
+{ en: 'TELL', h: '伝える', t: '採用サイト・動画・社員インタビューで、求人票では伝わらない魅力を届けます。', img: '採用クリエイティブ' },
+{ en: 'MEET', h: '出会う', t: '人材紹介・派遣、現場職特化のBLUE HEROで、合う人との出会いをつくります。', img: 'マッチング' },
+{ en: 'STAY', h: '定着する', t: '入社後のフォローや、評価・手当など定着につながる仕組みづくりもご相談いただけます。', img: '入社後フォロー' }],
+strengths: [
+{ h: '自らも現場職を雇用する会社', t: 'グループで石油配送ドライバーや設備技術者を採用・育成してきた当事者です。', proof: '[グループでの採用実績]' },
+{ h: '現場職特化のBLUE HERO', t: '現場で働く人に特化した採用サービスで、ミスマッチを減らします。', proof: '[BLUE HEROの実績]' },
+{ h: 'クリエイティブと採用を一体で', t: '撮影・サイト制作のチームがいるから、魅力づくりから募集までつながります。', proof: '[採用クリエイティブの事例]' }],
+scope: [{ h: '人材紹介', t: '[許可番号を記載]' }, { h: '人材派遣', t: '[許可番号を記載]' }, { h: '採用サイト制作', t: '採用専用サイト・LP' }, { h: '採用動画・インタビュー', t: '社員の声を届ける' }, { h: 'BLUE HERO', t: '現場職特化の採用サービス' }],
+cases: [{ title: '[自社グループ：向陽 ドライバー採用]', tag: '採用支援' }, { title: '[採用事例2]', tag: '人材紹介' }, { title: '[採用事例3]', tag: '採用動画' }],
+prices: [{ k: '人材紹介', v: '成功報酬[◯◯]%', note: '理論年収に対して' }, { k: '人材派遣', v: '[個別見積り]', note: '[職種・期間]' }, { k: '採用クリエイティブ', v: '[◯◯]万円〜', note: 'サイト・動画' }],
+process: [['お問い合わせ', '採用状況の共有'], ['ヒアリング', '求める人物像'], ['採用要件の整理', '条件・訴求点'], ['求人・素材制作', 'サイト・動画'], ['募集・紹介', 'BLUE HERO連携'], ['面接・入社', '日程調整'], ['定着フォロー', '入社後の面談']],
+period: '[◯週間〜]',
+faq: [['1名からでも依頼できますか？', '[回答]'], ['紹介だけ／制作だけの依頼もできますか？', '[回答]'], ['どんな職種に強いですか？', '[回答：ドライバー・技術職など現場職]']],
+related: ['creative', 'web']
+}
+};
+var order = ['web', 'system', 'dx', 'creative', 'recruit'];
+var s = D[KEY];
+return {
+s: s,
+tabs: order.map(function (k) {
+var on = k === KEY;
+return { href: D[k].file, label: D[k].name, style: on ? 'min-height:44px;padding:0 20px;background:#1F2A44;color:#fff' : 'min-height:44px;padding:0 20px;border:1px solid #B8C0CA;color:#1F2A44' };
+}),
+issues: s.issues.map(function (t, i) { return { n: (i < 9 ? '0' : '') + (i + 1), t: t }; }),
+approach: s.approach.map(function (a, i) { return Object.assign({ n: '0' + (i + 1) }, a); }),
+strengths: s.strengths.map(function (a, i) { return Object.assign({ n: '0' + (i + 1) }, a); }),
+scope: s.scope,
+hasTech: !!s.tech,
+cases: s.cases,
+prices: s.prices,
+process: s.process.map(function (p, i) { return { n: i + 1, h: p[0], t: p[1] }; }),
+faq: s.faq.map(function (f) { return { q: f[0], a: f[1] }; }),
+related: s.related.map(function (k) { return { href: D[k].file, label: D[k].name }; })
+};
+}
+}
+</script>
+</body>
+</html>
