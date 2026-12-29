@@ -141,6 +141,7 @@ export default function Contact() {
 
         {/* 内側カード */}
         <div
+          className="contact-card"
           style={{
             position: "relative",
             zIndex: 2,

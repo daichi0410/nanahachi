@@ -15,6 +15,24 @@ export default function Header({ solid = false }: { solid?: boolean }) {
     };
   }, [menuOpen]);
 
+  // 開いたままPC幅に広がると、メニューが消えてスクロールだけ止まるため閉じる。Escでも閉じる
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const onChange = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      desktop.removeEventListener("change", onChange);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (

@@ -195,6 +195,10 @@ export default function Message() {
             padding-right: clamp(20px, 5vw, 64px) !important;
           }
         }
+        /* PC幅に合わせた改行を外し、不自然に短い行をなくす */
+        @media (max-width: 767px) {
+          .msg-grid br { display: none; }
+        }
       `}</style>
     </section>
   );

@@ -244,6 +244,38 @@
   .sub-btn { min-width: 0; width: 100%; }
   .sub-cta-figure { display: none; }
   .sub-process { grid-template-columns: 1fr 1fr; gap: 24px 0; }
+  .sub-btn { padding: 12px 20px; line-height: 1.5; text-align: center; }
+  .sub-btn::after { flex: none; }
+  .sub-row-actions .sub-btn { padding: 10px 20px; }
+  .sub-breadcrumb { line-height: 2; }
+  .sub-draft b { flex: none; }
+  .sub-hero h1, .sub-work strong { overflow-wrap: anywhere; }
+  .sub-switch ul { overscroll-behavior-x: contain; }
+  .sub-hero-visual .sub-karuta-kanji { width: 42px; height: 42px; }
+  .sub-cta { padding-top: 72px; } /* 人物を隠すため、上の空きを詰める */
+}
+
+/* タブレット：1段にすると間延びする部分だけ横並びを残す */
+@media (min-width: 600px) and (max-width: 900px) {
+  .sub-scope { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sub-service-row { grid-template-columns: auto minmax(0, 1fr); }
+  .sub-btn { width: auto; min-width: 232px; }
+}
+
+/* スマホ */
+@media (max-width: 599px) {
+  .sub-hero h1 { font-size: clamp(22px, 6.6vw, 32px); }
+  .sub-hero-lead { line-height: 1.9; }
+  .sub-approach li { padding-left: 48px; }
+  .sub-approach strong { font-size: clamp(24px, 7vw, 30px); }
+  .sub-prices div { grid-template-columns: minmax(0, 1fr); }
+  .sub-prices .v { text-align: left; }
+  .sub-process strong { font-size: 16px; line-height: 1.5; }
+  .sub-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sub-related .sub-karuta { width: 100%; }
+  .sub-detail-meta { grid-template-columns: minmax(0, 1fr); }
+  .sub-pager { gap: 8px; font-size: 14px; }
+  .sub-pager a { padding: 12px 0; white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -251,5 +283,5 @@
 }
 
 /* 固定ヘッダー分のアンカー余白・見出しの折り返し */
-.sub-section { scroll-margin-top: 78px; }
+.sub-section, .sub-service-row { scroll-margin-top: 78px; }
 .sub-heading h2 { text-wrap: balance; }

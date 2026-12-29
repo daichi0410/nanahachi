@@ -57,7 +57,7 @@ export default function Lab02() {
       </section>
 
       {/* 2. ABOUT：45R のポラロイド重ね＋縦組み */}
-      <section className="lab-about">
+      <section id="about" className="lab-about">
         <Ref>ABOUT｜45R のポラロイド</Ref>
         <div className="lab-polas lab-polas--drop">
           <img src="/images/gallery_top03.png" alt="" />
@@ -137,7 +137,8 @@ export default function Lab02() {
           <p>「七八製作所」だからできること。</p>
         </div>
         <div className="lab-emaki">
-          <ol className="lab-emaki-paper">
+          {/* スマホでは横スクロールになるため、キーボードでも送れるようにする */}
+          <ol className="lab-emaki-paper" tabIndex={0} aria-label="七八製作所の強み">
             {strengths.map((st, i) => (
               <li key={st.title}>
                 <div className="lab-emaki-top">
@@ -152,10 +153,11 @@ export default function Lab02() {
             ))}
           </ol>
         </div>
+        <p className="lab-emaki-hint" aria-hidden>← 横にめくる</p>
       </section>
 
       {/* 5. PROCESS：既存TOPの「道」と人物はそのまま。写真と文字を1枚の白い札にまとめ、全体の高さを詰めた */}
-      <section className="lab-process2">
+      <section id="process" className="lab-process2">
         <Ref>PROCESS｜既存の道＋読みやすい札</Ref>
         <div className="process-stage is-visible lab-proc">
           <div className="process-intro">
@@ -194,7 +196,7 @@ export default function Lab02() {
         <div className="lab-works2-pin">
           <div className="lab-works-sticky">
             <Ref>WORKS｜既存カード × 横移動</Ref>
-            <div className="lab-track lab-track2">
+            <div className="lab-track lab-track2" style={{ "--n": works.length } as React.CSSProperties}>
               <div className="lab-works2-head">
                 <h2 className="lab-big lab-big--m lab-big--light"><em>W</em>ORKS</h2>
                 <p>制作事例</p>
@@ -233,7 +235,7 @@ export default function Lab02() {
       <GalleryStrip variant="pola" />
 
       {/* 9. COMPANY：既存TOPの会社概要 */}
-      <section className="lab-company">
+      <section id="company" className="lab-company">
         <Ref>COMPANY｜既存TOPの内容</Ref>
         <div className="lab-head">
           <h2 className="lab-big">

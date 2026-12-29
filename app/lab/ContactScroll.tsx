@@ -15,12 +15,20 @@ export default function ContactScroll() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
+  const toggle = () => {
+    // 閉じるときに #lab-contact を外す。残っていると、FV の「ご相談」をもう一度押しても hashchange が起きず開かない
+    if (open && window.location.hash === "#lab-contact") {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    setOpen(!open);
+  };
+
   return (
     <div id="lab-contact" className={`lab-kake${open ? " is-open" : ""}`}>
       <div className="lab-kake-rod" aria-hidden />
       <div className="lab-kake-paper">
         <div className="lab-kake-teaser">
-          <button type="button" className="lab-cta-btn" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button type="button" className="lab-cta-btn" aria-expanded={open} onClick={toggle}>
             {open ? "フォームをとじる" : "お問い合わせ"} <i>{open ? "↑" : "↓"}</i>
           </button>
           <Link href="/contact" className="lab-kake-jump">
