@@ -8,8 +8,6 @@ import "../lab.css";
 
 export const metadata = { title: "LAB 01 | 七八製作所", robots: { index: false } };
 
-const Ref = ({ children }: { children: React.ReactNode }) => <span className="lab-ref">{children}</span>;
-
 export default function Lab01() {
   return (
     <div className="lab">
@@ -17,7 +15,6 @@ export default function Lab01() {
 
       {/* 1. FV：45R の巨大ロゴ＋朱の枠抜き写真 × 掃除之助の飛び出す人物 */}
       <section className="lab-fv">
-        <Ref>FV｜45R × 掃除之助</Ref>
         <img className="lab-fv-logo" src="/images/FVtext.png" alt="七八製作所" />
         <p className="lab-fv-band" aria-hidden>
           <span>NANAHACHI</span>
@@ -38,7 +35,6 @@ export default function Lab01() {
 
       {/* 2. ABOUT：45R のポラロイド重ね＋縦組み */}
       <section className="lab-about">
-        <Ref>ABOUT｜45R のポラロイド</Ref>
         <div className="lab-polas">
           <img src="/images/gallery_top03.png" alt="" />
           <img src="/images/gallery_bottom02.png" alt="" />
@@ -62,7 +58,6 @@ export default function Lab01() {
 
       {/* 3. SERVICE：ビットライズの巨大見出し＋番号 × 生活と宴の大きい角丸カード */}
       <section className="lab-service">
-        <Ref>SERVICE｜ビットライズ × 生活と宴</Ref>
         <div className="lab-head">
           <h2 className="lab-big">
             <em>S</em>ERVICE
@@ -92,7 +87,6 @@ export default function Lab01() {
       {/* 縦スクロールで横に流れる（katsura35 型）。CSS の scroll-driven animation のみ、JS なし */}
       <section className="lab-works">
         <div className="lab-works-sticky">
-          <Ref>WORKS｜縦スクロール→横移動（katsura35）</Ref>
           <div className="lab-track">
             <div className="lab-head lab-head--light lab-works-head">
               <h2 className="lab-big">
@@ -121,7 +115,6 @@ export default function Lab01() {
 
       {/* 5. CTA：掃除之助の吹き出し人物 */}
       <section className="lab-cta">
-        <Ref>CTA｜掃除之助の吹き出し</Ref>
         <img className="lab-cta-person" src="/images/process-person03.png" alt="" />
         <p className="lab-bubble">まずは、話を聞かせてください！</p>
         <h2 className="lab-big lab-big--outline">CONTACT</h2>

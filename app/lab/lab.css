@@ -14,13 +14,6 @@
 .lab a { color: inherit; text-decoration: none; }
 .lab section { position: relative; }
 
-/* 参考元ラベル（実験中のみ） */
-.lab-ref {
-  position: absolute; top: 12px; left: 12px; z-index: 30;
-  font: 700 11px/1 var(--font-noto-jp); letter-spacing: .05em;
-  background: #000; color: #fff; padding: 6px 10px; border-radius: 99px; opacity: .75;
-}
-
 /* 共通：巨大英字（頭文字朱） */
 /* 既存TOPのタイトル画像と同じ調子：頭文字は朱のベタ、残りは紺の輪郭＋ごく薄い塗り。紺地では白の輪郭 */
 .lab-big {
@@ -578,7 +571,6 @@
 /* ---------- 共通 ---------- */
 @media (max-width: 1024px) {
   .lab { --gut: clamp(16px, 5vw, 48px); --works-w: min(88vw, 48vw + 130px); }
-  .lab .lab-ref { display: none; } /* 実験用ラベルは見出し・ロゴに重なるため出さない */
   .lab-head { flex-wrap: wrap; gap: 10px 20px; margin-bottom: 48px; }
   .lab-head > p { line-height: 1.5; margin-bottom: 8px; }
   .lab h3, .lab-about-catch, .lab-about-lead { word-break: auto-phrase; overflow-wrap: anywhere; }

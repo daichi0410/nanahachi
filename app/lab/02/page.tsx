@@ -24,8 +24,6 @@ const companyRows: [string, React.ReactNode][] = [
   ["事業内容", "求人プラットフォーム事業 / 採用支援 / 人材紹介事業 / コーポレートサイト・採用サイト制作 / システム開発 / 写真撮影 / 動画撮影 / インタビュー・コンテンツ制作"],
 ];
 
-const Ref = ({ children }: { children: React.ReactNode }) => <span className="lab-ref">{children}</span>;
-
 export default function Lab02() {
   return (
     <div className="lab">
@@ -33,7 +31,6 @@ export default function Lab02() {
 
       {/* 1. FV v2：巨大ロゴ＋流れる朱の帯＋舞い降りるかるた＋大きい人物 */}
       <section className="lab-fv2">
-        <Ref>FV v2｜かるたが舞う・帯が流れる</Ref>
         <img className="lab-fv2-logo" src="/images/FVtext.png" alt="七八製作所" />
         <div className="lab-fv2-band" aria-hidden>
           <p>
@@ -58,7 +55,6 @@ export default function Lab02() {
 
       {/* 2. ABOUT：45R のポラロイド重ね＋縦組み */}
       <section id="about" className="lab-about">
-        <Ref>ABOUT｜45R のポラロイド</Ref>
         <div className="lab-polas lab-polas--drop">
           <img src="/images/gallery_top03.png" alt="" />
           <img src="/images/gallery_bottom02.png" alt="" />
@@ -100,7 +96,6 @@ export default function Lab02() {
 
       {/* 3. SERVICE：ビットライズの巨大見出し＋番号 × 生活と宴の大きい角丸カード */}
       <section className="lab-service">
-        <Ref>SERVICE｜ビットライズ × 生活と宴</Ref>
         <div className="lab-head">
           <h2 className="lab-big">
             <em>S</em>ERVICE
@@ -129,7 +124,6 @@ export default function Lab02() {
       {/* 4. WORKS：DS-K の大判パネル × 45R のアーチ */}
       {/* STRENGTH：絵巻（縦書き・右から左）。お品書き・かるた・短冊は /lab/strength に残し、下層ページで使う */}
       <section className="lab-emaki-sec">
-        <Ref>STRENGTH｜絵巻（縦書き・右から左）</Ref>
         <div className="lab-head lab-head--light">
           <h2 className="lab-big">
             <em>S</em>TRENGTH
@@ -158,7 +152,6 @@ export default function Lab02() {
 
       {/* 5. PROCESS：既存TOPの「道」と人物はそのまま。写真と文字を1枚の白い札にまとめ、全体の高さを詰めた */}
       <section id="process" className="lab-process2">
-        <Ref>PROCESS｜既存の道＋読みやすい札</Ref>
         <div className="process-stage is-visible lab-proc">
           <div className="process-intro">
             <p className="lab-big lab-big--m"><em>P</em>ROCESS</p>
@@ -195,7 +188,6 @@ export default function Lab02() {
         <img className="lab-works2-people" src="/images/works-people.png" alt="七八製作所のメンバー" />
         <div className="lab-works2-pin">
           <div className="lab-works-sticky">
-            <Ref>WORKS｜既存カード × 横移動</Ref>
             <div className="lab-track lab-track2" style={{ "--n": works.length } as React.CSSProperties}>
               <div className="lab-works2-head">
                 <h2 className="lab-big lab-big--m lab-big--light"><em>W</em>ORKS</h2>
@@ -236,7 +228,6 @@ export default function Lab02() {
 
       {/* 9. COMPANY：既存TOPの会社概要 */}
       <section id="company" className="lab-company">
-        <Ref>COMPANY｜既存TOPの内容</Ref>
         <div className="lab-head">
           <h2 className="lab-big">
             <em>C</em>OMPANY
@@ -263,7 +254,6 @@ export default function Lab02() {
 
       {/* 10. CTA：掃除之助の吹き出し人物 */}
       <section className="lab-cta">
-        <Ref>CTA｜掃除之助の吹き出し</Ref>
         <img className="lab-cta-person" src="/images/process-person03.png" alt="" />
         <p className="lab-bubble">まずは、話を聞かせてください！</p>
         <h2 className="lab-big"><em>C</em>ONTACT</h2>

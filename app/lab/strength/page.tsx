@@ -6,7 +6,6 @@ import "../lab.css";
 export const metadata = { title: "LAB 強みの見せ方 | 七八製作所", robots: { index: false } };
 
 const kanji = "壱弐参四";
-const Ref = ({ children }: { children: React.ReactNode }) => <span className="lab-ref">{children}</span>;
 const Head = ({ light = false }: { light?: boolean }) => (
   <div className={`lab-head${light ? " lab-head--light" : ""} lab-st-head`}>
     <h2 className="lab-big">
@@ -25,7 +24,6 @@ export default function LabStrength() {
 
       {/* 絵巻：縦書き・右から左 */}
       <section className="lab-emaki-sec">
-        <Ref>絵巻（縦書き・右から左）</Ref>
         <Head light />
         <div className="lab-emaki">
           <ol className="lab-emaki-paper">
@@ -48,7 +46,6 @@ export default function LabStrength() {
 
       {/* ③ お品書き：縦書きの題を左に、右に罫線区切りの4行 */}
       <section className="lab-st3">
-        <Ref>③ お品書き・番付</Ref>
         <div className="lab-st3-sheet">
           <h2>
             <small>STRENGTH</small>「七八製作所」だからできること。
@@ -72,7 +69,6 @@ export default function LabStrength() {
 
       {/* ① かるた：絵札（挿絵＋判子番号）と読み札（横書き）を2×2で */}
       <section className="lab-st1">
-        <Ref>① かるた札 2×2</Ref>
         <Head light />
         <ol>
           {strengths.map((s, i) => (
@@ -92,7 +88,6 @@ export default function LabStrength() {
 
       {/* ② 短冊：見出しだけ縦書きで紺の短冊に。本文は横書き */}
       <section className="lab-st2">
-        <Ref>② 短冊4枚吊り</Ref>
         <Head />
         <ol>
           {strengths.map((s, i) => (
