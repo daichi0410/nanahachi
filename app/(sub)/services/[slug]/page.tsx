@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getService, services } from "@/data/services";
 import { works } from "@/data/works";
 import { SHOW_DRAFT } from "@/data/site";
-import { Breadcrumb, ContactCTA, DraftNote, Karuta, SectionHeading, WorkTile } from "@/components/sub/parts";
+import { Breadcrumb, ContactCTA, Karuta, SectionHeading, WorkTile } from "@/components/sub/parts";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -74,10 +74,6 @@ export default async function ServiceDetailPage({ params }: Props) {
           ))}
         </ul>
       </nav>
-      <DraftNote>
-        このページの文言はワイヤーフレーム由来の仮内容です（正式確認前）。
-        {service.karutaProvisional && "札の絵も既存素材の仮当てです。"}
-      </DraftNote>
 
       {d && d.issues.length > 0 && (
         <section className="sub-section sub-section--cream" id="issue">

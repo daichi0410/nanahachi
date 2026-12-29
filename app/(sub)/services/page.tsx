@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/data/services";
 import { SHOW_DRAFT } from "@/data/site";
-import { Breadcrumb, ContactCTA, DraftNote, Karuta } from "@/components/sub/parts";
+import { Breadcrumb, ContactCTA, Karuta } from "@/components/sub/parts";
 
 export const metadata: Metadata = { title: "事業内容 | 株式会社七八製作所" };
 
@@ -27,7 +27,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-      <DraftNote />
 
       <section className="sub-section">
         <div className="sub-inner">

@@ -122,10 +122,6 @@
 .sub-switch a:hover { background: rgba(23, 66, 100, 0.06); }
 .sub-switch img { width: 30px; height: 30px; padding: 4px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
 
-/* ── 仮注記 ── */
-.sub-draft { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px clamp(20px, 5vw, 80px); background: #fff3c4; color: #5c4400; font-size: 13px; }
-.sub-draft b { padding: 2px 8px; background: #5c4400; color: #fff; font-size: 12px; }
-
 /* ── ISSUE ── */
 .sub-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .sub-issues { margin: 0; padding: 0; list-style: none; counter-reset: issue; border-top: 2px solid var(--color-brand-navy); }
@@ -248,7 +244,6 @@
   .sub-btn::after { flex: none; }
   .sub-row-actions .sub-btn { padding: 10px 20px; }
   .sub-breadcrumb { line-height: 2; }
-  .sub-draft b { flex: none; }
   .sub-hero h1, .sub-work strong { overflow-wrap: anywhere; }
   .sub-switch ul { overscroll-behavior-x: contain; }
   .sub-hero-visual .sub-karuta-kanji { width: 42px; height: 42px; }

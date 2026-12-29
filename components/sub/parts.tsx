@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Service } from "@/data/services";
 import type { Work } from "@/data/works";
-import { SHOW_DRAFT } from "@/data/site";
 
 /** 英字ラベル（頭文字だけ朱）＋和文見出し。下層ページ共通（06 D019） */
 export function SectionHeading({ en, ja, light = false }: { en: string; ja: string; light?: boolean }) {
@@ -38,17 +37,6 @@ export function Karuta({ service, size = "md" }: { service: Service; size?: "sm"
       <Image className="sub-karuta-art" src={service.karutaImage} alt="" width={303} height={303} />
       <p>{service.name}</p>
     </div>
-  );
-}
-
-/** 仮文言であることの注記。内部レビュー用 */
-export function DraftNote({ children }: { children?: React.ReactNode }) {
-  if (!SHOW_DRAFT) return null;
-  return (
-    <p className="sub-draft">
-      <b>仮</b>
-      {children ?? "このページの文言はワイヤーフレーム由来の仮内容です（正式確認前）。"}
-    </p>
   );
 }
 
